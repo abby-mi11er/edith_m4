@@ -1,6 +1,6 @@
 # Core — pinned to exact tested versions
 python-dotenv==1.2.1
-google-genai==1.64.0
+google-genai==1.66.0
 tqdm>=4.66
 watchdog>=4.0
 reportlab>=4.0
