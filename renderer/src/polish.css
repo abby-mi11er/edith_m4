@@ -1,0 +1,616 @@
+/* ────────────────────────────────────────────────
+   E.D.I.T.H. — Polish Layer
+   Typography audit, responsive panels, animations
+   ──────────────────────────────────────────────── */
+
+/* Typography System — consistent across all panels */
+:root {
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --font-mono: ui-monospace, 'SFMono-Regular', 'Menlo', 'Consolas', monospace;
+    --font-size-xs: 10px;
+    --font-size-sm: 11px;
+    --font-size-base: 13px;
+    --font-size-md: 14px;
+    --font-size-lg: 16px;
+    --font-size-xl: 20px;
+    --font-size-2xl: 24px;
+    --font-size-3xl: 28px;
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.6;
+    --letter-spacing-tight: -0.02em;
+    --letter-spacing-normal: 0;
+    --letter-spacing-wide: 0.05em;
+    --letter-spacing-caps: 0.1em;
+}
+
+/* Responsive panel sizing */
+.panel-content {
+    padding: 20px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 900px) {
+    .panel-content {
+        padding: 14px;
+    }
+
+    .app-container .nav-rail {
+        width: 48px !important;
+    }
+
+    .inspector-panel {
+        display: none !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .panel-content {
+        padding: 10px;
+    }
+
+    .panel-content h2 {
+        font-size: var(--font-size-lg) !important;
+    }
+
+    .panel-content h3 {
+        font-size: var(--font-size-md) !important;
+    }
+}
+
+/* Loading skeleton shimmer animation */
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.skeleton-line {
+    height: 10px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #EAEAEA 25%, #F5F5F5 50%, #EAEAEA 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+    margin-bottom: 8px;
+}
+
+.skeleton-line--header {
+    height: 14px;
+    margin-bottom: 16px;
+}
+
+/* Panel loading state */
+.panel-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    gap: 12px;
+}
+
+.panel-loading__spinner {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #EAEAEA;
+    border-top-color: #0047FF;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Backend-down banner */
+.backend-down-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid #EAEAEA;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 9000;
+    font-family: var(--font-sans);
+    font-size: var(--font-size-sm);
+    color: #666;
+    animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateX(-50%) translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+.backend-down-banner__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ef4444;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.backend-down-banner__retry {
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: #0047FF;
+    color: #fff;
+    border: none;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Smooth panel transitions */
+.panel-enter {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    animation: panelFadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.panel-enter > * {
+    flex: 1;
+    min-height: 0;
+}
+
+@keyframes panelFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+    outline: 2px solid #0047FF40;
+    outline-offset: 2px;
+}
+
+/* Scrollbar styling for WebKit */
+.panel-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.panel-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.panel-content::-webkit-scrollbar-thumb {
+    background: #D4D4D4;
+    border-radius: 3px;
+}
+
+.panel-content::-webkit-scrollbar-thumb:hover {
+    background: #BDBDBD;
+}
+
+/* Section headers — consistent across panels */
+.section-header {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-caps);
+    margin-bottom: 8px;
+}
+
+/* Cards — consistent frosted glass style */
+.card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid #EAEAEA;
+    border-radius: 12px;
+    padding: 16px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Action button — cobalt primary */
+.btn-primary {
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: #0047FF;
+    color: #fff;
+    border: none;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 71, 255, 0.2);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 4px 16px rgba(0, 71, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Ghost button */
+.btn-ghost {
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: transparent;
+    color: #666;
+    border: 1px solid #EAEAEA;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-ghost:hover {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: #D4D4D4;
+}
+
+/* ============================================================
+   APPLE-GRADE UX POLISH
+   Spatial transitions, micro-interactions, tactile feedback
+   ============================================================ */
+
+/* — Paper Detail: Slide-in from right (spatial push) — */
+.paper-detail {
+    animation: paperSlideIn 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes paperSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Paper detail content loads with stagger */
+.paper-detail__title {
+    animation: contentReveal 0.4s cubic-bezier(0.32, 0.72, 0, 1) 0.1s both;
+}
+
+.paper-detail__pub-info {
+    animation: contentReveal 0.4s cubic-bezier(0.32, 0.72, 0, 1) 0.15s both;
+}
+
+.paper-detail__abstract {
+    animation: contentReveal 0.4s cubic-bezier(0.32, 0.72, 0, 1) 0.2s both;
+}
+
+@keyframes contentReveal {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* — Tab Content: Smooth cross-fade on panel switch — */
+.content-area__main>* {
+    animation: panelCrossFade 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes panelCrossFade {
+    from {
+        opacity: 0;
+        transform: scale(0.995);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* — Button Spring-Back (tactile press) — */
+.workspace-tab:active,
+.paper-detail__tool-btn:active,
+.library-doc-card:active,
+.btn-primary:active,
+.btn-ghost:active {
+    transform: scale(0.97);
+    transition: transform 0.08s ease-out;
+}
+
+/* — Library Cards: Refined hover with depth — */
+.library-doc-card {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, box-shadow;
+}
+
+.library-doc-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+.library-doc-card:active {
+    transform: translateY(0) scale(0.995);
+    box-shadow: var(--shadow-sm);
+}
+
+/* — Scrollbar: Auto-hide, show on hover — */
+.library-panel--redesign,
+.library-sidebar,
+.paper-detail__reader,
+.paper-detail__sidebar,
+.panel-content,
+.inspector-panel,
+.mega-panel__canvas {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+    transition: scrollbar-color 0.3s ease;
+}
+
+.library-panel--redesign:hover,
+.library-sidebar:hover,
+.paper-detail__reader:hover,
+.paper-detail__sidebar:hover,
+.panel-content:hover,
+.inspector-panel:hover,
+.mega-panel__canvas:hover {
+    scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+}
+
+/* WebKit auto-hiding scrollbar */
+.library-panel--redesign::-webkit-scrollbar,
+.library-sidebar::-webkit-scrollbar,
+.paper-detail__reader::-webkit-scrollbar,
+.paper-detail__sidebar::-webkit-scrollbar,
+.mega-panel__canvas::-webkit-scrollbar {
+    width: 6px;
+}
+
+.library-panel--redesign::-webkit-scrollbar-track,
+.library-sidebar::-webkit-scrollbar-track,
+.paper-detail__reader::-webkit-scrollbar-track,
+.paper-detail__sidebar::-webkit-scrollbar-track,
+.mega-panel__canvas::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.library-panel--redesign::-webkit-scrollbar-thumb,
+.library-sidebar::-webkit-scrollbar-thumb,
+.paper-detail__reader::-webkit-scrollbar-thumb,
+.paper-detail__sidebar::-webkit-scrollbar-thumb,
+.mega-panel__canvas::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 3px;
+    transition: background 0.3s ease;
+}
+
+.library-panel--redesign:hover::-webkit-scrollbar-thumb,
+.library-sidebar:hover::-webkit-scrollbar-thumb,
+.paper-detail__reader:hover::-webkit-scrollbar-thumb,
+.paper-detail__sidebar:hover::-webkit-scrollbar-thumb,
+.mega-panel__canvas:hover::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+/* — Breadcrumb depth: subtle z-layers — */
+.paper-detail__breadcrumb {
+    position: relative;
+}
+
+.paper-detail__breadcrumb-link {
+    transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.paper-detail__breadcrumb-link:hover {
+    color: var(--accent, #2563eb);
+}
+
+/* — Workspace Tab: Active indicator animation — */
+.workspace-tab--active {
+    position: relative;
+}
+
+.workspace-tab--active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background: var(--accent, #2563eb);
+    transform: translateX(-50%);
+    animation: tabIndicator 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes tabIndicator {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+
+    to {
+        width: 100%;
+        opacity: 1;
+    }
+}
+
+/* — Filter chip animation (entering) — */
+.library-filter-row select,
+.library-filter-chip,
+.library-sidebar__item {
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.library-sidebar__item:hover {
+    transform: translateX(2px);
+}
+
+.library-sidebar__item--active {
+    font-weight: 600;
+    color: var(--accent, #2563eb);
+}
+
+/* — Loading skeleton: smoother shimmer — */
+@keyframes shimmer-refined {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.skeleton-line {
+    background: linear-gradient(90deg,
+            var(--bg-tertiary, #f1f5f9) 25%,
+            var(--bg-secondary, #f8fafc) 50%,
+            var(--bg-tertiary, #f1f5f9) 75%);
+    background-size: 200% 100%;
+    animation: shimmer-refined 2s ease-in-out infinite;
+}
+
+/* — Empty state: friendly bounce-in — */
+.library-empty,
+.placeholder-panel__inner {
+    animation: emptyBounce 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes emptyBounce {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* — Toast notification: refined entry — */
+.toast {
+    animation: toastSlideIn 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(60px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+/* — Selection highlight: smooth ring — */
+.library-doc-card--selected {
+    box-shadow: 0 0 0 2px var(--accent, #2563eb), 0 2px 8px rgba(37, 99, 235, 0.12);
+    transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* — Tool button hover: subtle glow — */
+.paper-detail__tool-btn:hover {
+    background: var(--bg-hover, #f1f5f9);
+    box-shadow: 0 0 0 1px var(--border-primary, #e2e8f0);
+}
+
+/* — Navigation rail: refined active state — */
+.nav-rail__btn {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.nav-rail__btn::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 3px;
+    height: 0;
+    background: var(--accent, #2563eb);
+    border-radius: 0 2px 2px 0;
+    transform: translateY(-50%);
+    transition: height 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.nav-rail__btn--active::before {
+    height: 18px;
+}
+
+/* — Global: Smooth focus transitions — */
+input,
+textarea,
+select {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--accent, #2563eb);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    outline: none;
+}
+
+/* — Reduced motion: respect user preferences — */
+@media (prefers-reduced-motion: reduce) {
+
+    .paper-detail,
+    .paper-detail__title,
+    .paper-detail__pub-info,
+    .paper-detail__abstract,
+    .content-area__main>*,
+    .library-empty,
+    .placeholder-panel__inner,
+    .toast,
+    .workspace-tab--active::after {
+        animation: none !important;
+    }
+
+    .library-doc-card:hover,
+    .library-doc-card:active {
+        transform: none !important;
+    }
+}

@@ -1,0 +1,388 @@
+/* ========================= INSPECTOR PANEL ========================= */
+.inspector-panel {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+}
+
+.inspector-header {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--border-primary);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.inspector-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-4);
+}
+
+.inspector-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-tertiary);
+    text-align: center;
+    gap: var(--space-3);
+}
+
+.inspector-empty__icon {
+    font-size: 2rem;
+    opacity: 0.4;
+}
+
+.inspector-section {
+    margin-bottom: var(--space-5);
+}
+
+.inspector-section__title {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: var(--space-2);
+}
+
+.inspector-section__body {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.inspector-action-btn {
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    margin-bottom: var(--space-2);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    text-align: left;
+    transition: all var(--transition-fast);
+}
+
+.inspector-action-btn:hover {
+    background: var(--bg-hover);
+    border-color: var(--accent-blue);
+}
+
+/* ---- Inspector Source Detail ---- */
+.inspector-source-header {
+    margin-bottom: var(--space-4);
+}
+
+.inspector-source-title {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.inspector-source-meta-line {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-3);
+}
+
+.inspector-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.inspector-badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.inspector-badge--type {
+    background: rgba(74, 142, 255, 0.1);
+    color: var(--accent-blue);
+}
+
+.inspector-badge--topic {
+    background: rgba(57, 210, 192, 0.1);
+    color: var(--accent-cyan);
+}
+
+.inspector-badge--tier {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-secondary);
+}
+
+/* ---- Score Bar ---- */
+.inspector-score-bar {
+    height: 4px;
+    background: var(--bg-surface);
+    border-radius: 2px;
+    margin: var(--space-3) 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.inspector-score-fill {
+    height: 100%;
+    background: var(--accent-cyan);
+    border-radius: 2px;
+}
+
+.inspector-score-label {
+    font-size: 10px;
+    color: var(--accent-cyan);
+    font-weight: 600;
+    display: block;
+    margin-top: 2px;
+}
+
+/* ---- Quote Block ---- */
+.inspector-quote-block {
+    margin: var(--space-4) 0;
+    padding: var(--space-3);
+    background: var(--bg-surface);
+    border-left: 3px solid var(--accent-blue);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.inspector-quote-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: var(--space-2);
+    display: flex;
+    justify-content: space-between;
+}
+
+.inspector-quote {
+    font-style: italic;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-size: var(--text-sm);
+    margin: 0;
+}
+
+.inspector-highlight {
+    background: rgba(255, 213, 0, 0.15);
+    color: var(--text-primary);
+    padding: 0 2px;
+    border-radius: 2px;
+}
+
+/* ---- Meta Grid ---- */
+.inspector-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+    margin: var(--space-4) 0;
+    padding: var(--space-3);
+    border: 1px solid var(--border-secondary);
+    border-radius: var(--radius-md);
+}
+
+.inspector-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.inspector-meta-key {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+}
+
+.inspector-meta-val {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    font-weight: 500;
+    word-break: break-word;
+}
+
+/* ---- Citation Block ---- */
+.inspector-cite-block {
+    background: var(--bg-surface);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-4);
+}
+
+.inspector-cite-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-2);
+}
+
+.inspector-cite-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.inspector-cite-fmts {
+    display: flex;
+    gap: 4px;
+}
+
+.inspector-cite-fmt {
+    font-size: 9px;
+    padding: 2px 6px;
+    border: 1px solid var(--border-secondary);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-tertiary);
+    cursor: pointer;
+}
+
+.inspector-cite-fmt--active {
+    background: var(--accent-blue);
+    color: white;
+    border-color: var(--accent-blue);
+}
+
+.inspector-cite-text {
+    font-size: 11px;
+    color: var(--text-secondary);
+    background: var(--bg-primary);
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border-primary);
+    margin-bottom: 8px;
+    font-family: var(--font-mono);
+    white-space: pre-wrap;
+}
+
+/* ---- Cross Refs ---- */
+.inspector-crossrefs {
+    margin-top: var(--space-5);
+}
+
+.inspector-crossrefs__title {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: var(--space-3);
+    letter-spacing: 0.05em;
+}
+
+.inspector-crossref {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    background: transparent;
+    border: 1px solid var(--border-secondary);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-2);
+    cursor: pointer;
+    text-align: left;
+    transition: all var(--transition-fast);
+}
+
+.inspector-crossref:hover {
+    background: var(--bg-hover);
+    border-color: var(--accent-cyan);
+}
+
+.inspector-crossref__title {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+.inspector-crossref__score {
+    font-size: 10px;
+    color: var(--accent-cyan);
+    font-weight: 600;
+}
+
+/* ---- Tabs ---- */
+.inspector-tabs {
+    display: flex;
+    gap: 4px;
+    margin-right: auto;
+}
+
+.inspector-tab {
+    background: transparent;
+    border: none;
+    font-size: 14px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: all 0.2s;
+}
+
+.inspector-tab--active {
+    background: var(--bg-hover);
+    opacity: 1;
+}
+
+.inspector-close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0 4px;
+}
+
+.inspector-close-btn:hover {
+    color: var(--text-primary);
+}
+
+.inspector-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.inspector-action-btn--sm {
+    font-size: 10px !important;
+    padding: 2px 6px !important;
+    margin-bottom: 0 !important;
+    width: auto !important;
+}
+
+/* ========================= GRAPH / WORKFLOW / MAP PLACEHOLDER ========================= */
+.panel-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-tertiary);
+    gap: var(--space-3);
+    background: var(--bg-primary);
+}
+
+.panel-placeholder__icon {
+    font-size: 3rem;
+    opacity: 0.3;
+}
+
+.panel-placeholder__label {
+    font-size: var(--text-sm);
+    font-weight: 500;
+}

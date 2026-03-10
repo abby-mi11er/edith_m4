@@ -1,0 +1,255 @@
+/* ═══════════════════════════════════════════════════════════════════
+ * Resilience UI Components — CSS
+ * §3: Connector Status, §4: Resilience Overlay,
+ * §7: Cost Display, §10: Export Buttons
+ * ═══════════════════════════════════════════════════════════════════ */
+
+/* ── §3: Inline Connector Status ── */
+.connector-status {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 4px;
+    margin-left: 6px;
+}
+
+.connector-status__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    cursor: default;
+    font-size: 11px;
+    transition: transform 0.15s;
+}
+
+.connector-status__item:hover {
+    transform: scale(1.2);
+}
+
+.connector-status__dot {
+    font-size: 6px;
+}
+
+.connector-status__icon {
+    font-size: 12px;
+}
+
+/* ── §4: Resilience Overlay ── */
+.resilience-overlay {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    width: 220px;
+    background: rgba(15, 15, 20, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(100, 100, 255, 0.15);
+    border-radius: 10px;
+    padding: 10px 12px;
+    z-index: 9999;
+    font-family: 'Inter', 'SF Mono', monospace;
+    font-size: 11px;
+    color: rgba(220, 220, 240, 0.9);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    animation: resilience-fade-in 0.2s ease;
+}
+
+@keyframes resilience-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.resilience-overlay__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 12px;
+    margin-bottom: 8px;
+    color: rgba(140, 140, 255, 0.9);
+}
+
+.resilience-overlay__close {
+    background: none;
+    border: none;
+    color: rgba(220, 220, 240, 0.5);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0 2px;
+    line-height: 1;
+}
+
+.resilience-overlay__close:hover {
+    color: #fff;
+}
+
+.resilience-overlay__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.resilience-overlay__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.resilience-overlay__val {
+    font-size: 18px;
+    font-weight: 700;
+    color: rgba(100, 200, 255, 0.95);
+    letter-spacing: -0.5px;
+}
+
+.resilience-overlay__val--warn {
+    color: #f87171;
+}
+
+.resilience-overlay__label {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.6;
+    margin-top: 2px;
+}
+
+.resilience-overlay__breakers {
+    border-top: 1px solid rgba(100, 100, 255, 0.1);
+    padding-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.resilience-overlay__breaker {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(40, 40, 60, 0.5);
+}
+
+.resilience-overlay__breaker--open {
+    background: rgba(248, 113, 113, 0.15);
+}
+
+.resilience-overlay__breaker--half_open {
+    background: rgba(251, 191, 36, 0.15);
+}
+
+.resilience-overlay__footer {
+    font-size: 9px;
+    opacity: 0.4;
+    margin-top: 8px;
+    text-align: center;
+}
+
+/* ── §7: Cost Display ── */
+.cost-display {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    margin-left: 6px;
+    position: relative;
+}
+
+.cost-display__badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background: rgba(40, 40, 60, 0.6);
+    border: 1px solid rgba(100, 200, 255, 0.15);
+    color: rgba(200, 200, 220, 0.8);
+    white-space: nowrap;
+    transition: background 0.15s;
+}
+
+.cost-display:hover .cost-display__badge {
+    background: rgba(60, 60, 90, 0.8);
+}
+
+.cost-display__detail {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 4px;
+    background: rgba(15, 15, 20, 0.95);
+    border: 1px solid rgba(100, 100, 255, 0.15);
+    border-radius: 8px;
+    padding: 8px 10px;
+    min-width: 200px;
+    z-index: 10000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.cost-display__model {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    padding: 3px 0;
+    color: rgba(200, 200, 220, 0.7);
+    border-bottom: 1px solid rgba(100, 100, 255, 0.05);
+}
+
+.cost-display__model:last-child {
+    border-bottom: none;
+}
+
+/* ── §10: Export One-Click Buttons ── */
+.export-buttons {
+    display: inline-flex;
+    gap: 4px;
+    margin-top: 6px;
+    padding: 2px 0;
+}
+
+.export-buttons__btn {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(100, 100, 255, 0.15);
+    background: rgba(30, 30, 50, 0.4);
+    color: rgba(180, 180, 220, 0.8);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+}
+
+.export-buttons__btn:hover {
+    background: rgba(60, 60, 100, 0.6);
+    color: #fff;
+    border-color: rgba(140, 140, 255, 0.3);
+}
+
+.export-buttons__btn--copy {
+    border-color: rgba(100, 200, 100, 0.15);
+}
+
+.export-buttons__btn--copy:hover {
+    border-color: rgba(100, 200, 100, 0.4);
+    background: rgba(30, 60, 30, 0.4);
+}
+
+/* ── Command Palette Group Headers ── */
+.command-palette-group {
+    margin-bottom: 4px;
+}
+
+.command-palette-group-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: rgba(140, 140, 255, 0.5);
+    padding: 6px 12px 2px;
+    font-weight: 600;
+}

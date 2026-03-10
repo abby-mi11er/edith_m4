@@ -1,0 +1,357 @@
+{
+  "generated_at": "2026-03-04T05:41:18.425495+00:00",
+  "root": "/path/to/edith",
+  "source": {
+    "files": 422,
+    "lines": 177882,
+    "by_area": {
+      "edith": {
+        "files": 6,
+        "lines": 1269
+      },
+      "electron": {
+        "files": 8,
+        "lines": 3066
+      },
+      "pipelines": {
+        "files": 13,
+        "lines": 4341
+      },
+      "renderer": {
+        "files": 109,
+        "lines": 50864
+      },
+      "scripts": {
+        "files": 87,
+        "lines": 23401
+      },
+      "server": {
+        "files": 180,
+        "lines": 87026
+      },
+      "tests": {
+        "files": 19,
+        "lines": 7915
+      }
+    },
+    "by_ext": {
+      ".css": 29,
+      ".html": 2,
+      ".js": 8,
+      ".py": 303,
+      ".ts": 31,
+      ".tsx": 49
+    }
+  },
+  "routes": {
+    "total_routes": 577,
+    "methods": {
+      "DELETE": 13,
+      "GET": 231,
+      "HEAD": 4,
+      "POST": 332
+    },
+    "sample": [
+      {
+        "path": "/api/ab-test",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/active-learning",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/api/active-learning/review",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/activity/log",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/agent/briefing",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/api/agent/context",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/agent/debate",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/agent/export",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/agent/memory",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/api/agent/plan",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/agent/queue",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/agent/queue/status",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/api/agent/run",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/agent/suggestions",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/api/alerts/subscribe",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/analytics/summary",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/api/annotations/search",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/api/antigrav/agents",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/api/antigrav/artifact-plan",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/antigrav/dispatch",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/antigrav/research-memo",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/antigrav/self-heal",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/antigrav/skill",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/api/antigrav/skill/learn",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/antigrav/skill/update",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/antigrav/tab-to-intent",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/antigrav/thought-chain",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/api/atlas/lod",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/api/audio/spatialize",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/audio/status",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/api/audit/recent",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/api/auth/refresh",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/auth/revoke",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/autopilot/status",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/api/batch-questions",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/bibliography",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/bibliography/from-notes",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/bolt/heartbeat-sync",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/boot",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/api/bridge/focus/chapter",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/bridge/focus/concept",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/bridge/focus/paper",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/bridge/pipe",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/bridge/run",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/bridge/stage",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/bridge/status",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/api/bus/catalog",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/api/bus/emit",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/bus/history",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/api/bus/status",
+        "methods": [
+          "GET"
+        ]
+      }
+    ]
+  }
+}

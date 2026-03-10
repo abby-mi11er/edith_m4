@@ -1,0 +1,394 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Socratic Chamber — Adversarial Roundtable Dashboard
+   ═══════════════════════════════════════════════════════════════════ */
+
+.socratic-chamber {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 24px;
+    gap: 20px;
+    overflow-y: auto;
+    background: radial-gradient(ellipse at 30% 0%, rgba(179, 136, 255, 0.04) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 100%, rgba(255, 171, 64, 0.03) 0%, transparent 60%),
+        var(--bg-primary, #FFFFFF);
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--text-primary, #1E293B);
+}
+
+/* ── Header ─────────────────────────────────────────────────────── */
+
+.socratic-chamber__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+}
+
+.socratic-chamber__title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.socratic-chamber__title-icon {
+    font-size: 24px;
+}
+
+.socratic-chamber__subtitle {
+    font-size: 12px;
+    color: var(--text-secondary, #7d8590);
+    font-style: italic;
+}
+
+/* ── Layout ─────────────────────────────────────────────────────── */
+
+.socratic-chamber__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.socratic-chamber__grid--wide {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+    .socratic-chamber__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Glass Card (inherits from HUD) ─────────────────────────────── */
+
+.socratic-card {
+    background: rgba(13, 17, 23, 0.72);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.socratic-card:hover {
+    border-color: rgba(179, 136, 255, 0.15);
+    box-shadow: 0 0 30px rgba(179, 136, 255, 0.08);
+}
+
+.socratic-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(179, 136, 255, 0.3), transparent);
+    opacity: 0.6;
+}
+
+.socratic-card__title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary, #7d8590);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   1. Sage Avatars — Pulsing Waveforms
+   ═══════════════════════════════════════════════════════════════════ */
+
+.sage-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.sage-avatar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sage-avatar:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.sage-avatar--speaking {
+    border-color: rgba(179, 136, 255, 0.3);
+    box-shadow: 0 0 20px rgba(179, 136, 255, 0.1);
+}
+
+.sage-avatar__waveform {
+    width: 60px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    margin-bottom: 10px;
+}
+
+.sage-avatar__wave-bar {
+    width: 3px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.15);
+    transition: height 0.2s ease, background 0.3s ease;
+}
+
+.sage-avatar--speaking .sage-avatar__wave-bar {
+    background: #b388ff;
+    box-shadow: 0 0 4px rgba(179, 136, 255, 0.4);
+    animation: sage-wave 0.6s ease-in-out infinite alternate;
+}
+
+.sage-avatar--speaking .sage-avatar__wave-bar:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.sage-avatar--speaking .sage-avatar__wave-bar:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.sage-avatar--speaking .sage-avatar__wave-bar:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.sage-avatar--speaking .sage-avatar__wave-bar:nth-child(5) {
+    animation-delay: 0.15s;
+}
+
+.sage-avatar__name {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.sage-avatar__field {
+    font-size: 10px;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 1.3;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   2. Adversarial Sliders
+   ═══════════════════════════════════════════════════════════════════ */
+
+.rigor-sliders {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.rigor-slider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.rigor-slider__label {
+    width: 110px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.rigor-slider__input {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.08);
+    outline: none;
+    cursor: pointer;
+}
+
+.rigor-slider__input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #b388ff;
+    box-shadow: 0 0 8px rgba(179, 136, 255, 0.4);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.rigor-slider__input::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.rigor-slider__value {
+    width: 60px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: #b388ff;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   3. Needle Feed — Live Transcript
+   ═══════════════════════════════════════════════════════════════════ */
+
+.needle-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.needle-entry {
+    display: flex;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    border-left: 3px solid transparent;
+    font-size: 12px;
+    line-height: 1.6;
+    animation: socratic-fade-in 0.4s ease-out;
+}
+
+.needle-entry--challenge {
+    border-left-color: #ffab40;
+    background: rgba(255, 171, 64, 0.04);
+}
+
+.needle-entry--defense {
+    border-left-color: #69f0ae;
+    background: rgba(105, 240, 174, 0.04);
+}
+
+.needle-entry--probe {
+    border-left-color: #b388ff;
+    background: rgba(179, 136, 255, 0.04);
+}
+
+.needle-entry__sage {
+    font-weight: 600;
+    font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: 70px;
+}
+
+.needle-entry__text {
+    color: var(--text-secondary);
+}
+
+.needle-entry__highlight {
+    background: rgba(255, 171, 64, 0.15);
+    color: #ffab40;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 500;
+}
+
+.needle-feed__empty {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    opacity: 0.6;
+}
+
+/* ── Claim Input ────────────────────────────────────────────────── */
+
+.socratic-input {
+    display: flex;
+    gap: 8px;
+}
+
+.socratic-input__field {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-primary, #1E293B);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.socratic-input__field::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+.socratic-input__field:focus {
+    border-color: rgba(179, 136, 255, 0.3);
+}
+
+.socratic-input__btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(179, 136, 255, 0.2);
+    background: rgba(179, 136, 255, 0.08);
+    color: #b388ff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+.socratic-input__btn:hover {
+    background: rgba(179, 136, 255, 0.15);
+    border-color: rgba(179, 136, 255, 0.3);
+}
+
+.socratic-input__btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Animations
+   ═══════════════════════════════════════════════════════════════════ */
+
+@keyframes sage-wave {
+    0% {
+        height: 4px;
+    }
+
+    100% {
+        height: 24px;
+    }
+}
+
+@keyframes socratic-fade-in {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}

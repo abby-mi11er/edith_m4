@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edith — Complete Architecture Map</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0e1a;
+            color: #e0e4ef;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6ee7b7, #3b82f6, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .header p {
+            color: #64748b;
+            margin-top: 8px;
+            font-size: 0.95rem;
+        }
+
+        .map {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Layer styling */
+        .layer {
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+
+        .layer:hover {
+            transform: translateY(-2px);
+        }
+
+        .layer::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            padding: 1px;
+            background: var(--accent-gradient);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .layer-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .layer-label .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Desktop */
+        .l-desktop {
+            background: rgba(6, 182, 212, 0.06);
+            --accent-gradient: linear-gradient(135deg, rgba(6, 182, 212, 0.4), rgba(6, 182, 212, 0.1));
+        }
+
+        .l-desktop .dot {
+            background: #06b6d4;
+            box-shadow: 0 0 8px #06b6d4;
+        }
+
+        .l-desktop .layer-label {
+            color: #06b6d4;
+        }
+
+        /* Server */
+        .l-server {
+            background: rgba(34, 197, 94, 0.06);
+            --accent-gradient: linear-gradient(135deg, rgba(34, 197, 94, 0.4), rgba(34, 197, 94, 0.1));
+        }
+
+        .l-server .dot {
+            background: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
+        }
+
+        .l-server .layer-label {
+            color: #22c55e;
+        }
+
+        /* Intelligence */
+        .l-intel {
+            background: rgba(168, 85, 247, 0.06);
+            --accent-gradient: linear-gradient(135deg, rgba(168, 85, 247, 0.4), rgba(168, 85, 247, 0.1));
+        }
+
+        .l-intel .dot {
+            background: #a855f7;
+            box-shadow: 0 0 8px #a855f7;
+        }
+
+        .l-intel .layer-label {
+            color: #a855f7;
+        }
+
+        /* Data */
+        .l-data {
+            background: rgba(249, 115, 22, 0.06);
+            --accent-gradient: linear-gradient(135deg, rgba(249, 115, 22, 0.4), rgba(249, 115, 22, 0.1));
+        }
+
+        .l-data .dot {
+            background: #f97316;
+            box-shadow: 0 0 8px #f97316;
+        }
+
+        .l-data .layer-label {
+            color: #f97316;
+        }
+
+        /* Training */
+        .l-train {
+            background: rgba(236, 72, 153, 0.06);
+            --accent-gradient: linear-gradient(135deg, rgba(236, 72, 153, 0.4), rgba(236, 72, 153, 0.1));
+        }
+
+        .l-train .dot {
+            background: #ec4899;
+            box-shadow: 0 0 8px #ec4899;
+        }
+
+        .l-train .layer-label {
+            color: #ec4899;
+        }
+
+        /* Boxes inside layers */
+        .boxes {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 14px 18px;
+            flex: 1;
+            min-width: 200px;
+            transition: background 0.2s, border-color 0.2s;
+            cursor: default;
+        }
+
+        .box:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .box h3 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .box .file {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .box li {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            padding: 2px 0;
+            padding-left: 14px;
+            position: relative;
+        }
+
+        .box li::before {
+            content: '›';
+            position: absolute;
+            left: 2px;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        /* Flow arrows between layers */
+        .flow-arrow {
+            display: flex;
+            justify-content: center;
+            padding: 0;
+            color: #334155;
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        /* Pipeline visualization */
+        .pipeline {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .stage {
+            background: rgba(168, 85, 247, 0.15);
+            border: 1px solid rgba(168, 85, 247, 0.25);
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: #c4b5fd;
+            white-space: nowrap;
+        }
+
+        .stage-arrow {
+            color: #4c1d95;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Chat lifecycle */
+        .lifecycle {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 10px;
+            counter-reset: step;
+        }
+
+        .lifecycle .step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            counter-increment: step;
+        }
+
+        .lifecycle .step::before {
+            content: counter(step);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(34, 197, 94, 0.15);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #22c55e;
+            font-size: 0.65rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Training flow */
+        .train-flow {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .train-node {
+            background: rgba(236, 72, 153, 0.12);
+            border: 1px solid rgba(236, 72, 153, 0.25);
+            border-radius: 6px;
+            padding: 5px 12px;
+            font-size: 0.72rem;
+            color: #f9a8d4;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .train-arrow {
+            color: #831843;
+            font-size: 0.85rem;
+        }
+
+        /* Stats bar */
+        .stats {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat .num {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6ee7b7, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat .label {
+            font-size: 0.7rem;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 2px;
+        }
+
+        /* Wide box */
+        .box.wide {
+            flex: 2;
+            min-width: 350px;
+        }
+
+        .box.narrow {
+            flex: 0.8;
+            min-width: 180px;
+        }
+
+        /* Scoring table */
+        .score-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 6px;
+            font-size: 0.72rem;
+        }
+
+        .score-table th {
+            text-align: left;
+            color: #64748b;
+            font-weight: 500;
+            padding: 3px 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .score-table td {
+            padding: 3px 6px;
+            color: #94a3b8;
+        }
+
+        .score-table tr:hover td {
+            color: #e0e4ef;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.62rem;
+            font-weight: 600;
+            padding: 1px 6px;
+            border-radius: 4px;
+            margin-left: 4px;
+        }
+
+        .badge-green {
+            background: rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+        }
+
+        .badge-blue {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+        }
+
+        .badge-purple {
+            background: rgba(168, 85, 247, 0.2);
+            color: #c4b5fd;
+        }
+
+        .badge-orange {
+            background: rgba(249, 115, 22, 0.2);
+            color: #fb923c;
+        }
+
+        .badge-pink {
+            background: rgba(236, 72, 153, 0.2);
+            color: #f9a8d4;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Edith Architecture Map</h1>
+        <p>Grounded Academic Research Assistant — Complete System Overview</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="num">6,800+</div>
+            <div class="label">Lines of Core Code</div>
+        </div>
+        <div class="stat">
+            <div class="num">15+</div>
+            <div class="label">File Formats</div>
+        </div>
+        <div class="stat">
+            <div class="num">40+</div>
+            <div class="label">API Endpoints</div>
+        </div>
+        <div class="stat">
+            <div class="num">9</div>
+            <div class="label">Retrieval Stages</div>
+        </div>
+        <div class="stat">
+            <div class="num">163</div>
+            <div class="label">Tests Passing</div>
+        </div>
+    </div>
+
+    <div class="map">
+
+        <!-- LAYER 1: DESKTOP -->
+        <div class="layer l-desktop">
+            <div class="layer-label"><span class="dot"></span> Layer 1 — Desktop Shell</div>
+            <div class="boxes">
+                <div class="box">
+                    <h3>⚡ Electron Shell</h3>
+                    <div class="file">app/main.js — 234 lines</div>
+                    <ul>
+                        <li>Spawns Python backend on port 8000</li>
+                        <li>Creates BrowserWindow with React UI</li>
+                        <li>IPC bridge for settings & file dialogs</li>
+                        <li>Kills Python process on close</li>
+                    </ul>
+                </div>
+                <div class="box wide">
+                    <h3>🎨 React UI</h3>
+                    <div class="file">renderer/src/App.tsx — 628 lines</div>
+                    <ul>
+                        <li>Left Rail — chat list, new chat, settings</li>
+                        <li>Top Bar — model selector, source mode, depth</li>
+                        <li>Main View — streamed chat with Markdown rendering</li>
+                        <li>Inspector Panel — source viewer, confidence bands, citations</li>
+                        <li>Drag-and-Drop — files trigger indexing</li>
+                        <li>Keyboard shortcuts: ⌘K new chat, ⌘/ toggle inspector</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-arrow">▼</div>
+
+        <!-- LAYER 2: SERVER -->
+        <div class="layer l-server">
+            <div class="layer-label"><span class="dot"></span> Layer 2 — FastAPI Server</div>
+            <div class="boxes">
+                <div class="box wide">
+                    <h3>🔌 API Server <span class="badge badge-green">1,965 lines</span></h3>
+                    <div class="file">server/main.py — 40+ endpoints</div>
+                    <div class="lifecycle">
+                        <div class="step">POST /chat → Security gate (JWT + rate limit)</div>
+                        <div class="step">Load session memory (last 5 summaries)</div>
+                        <div class="step">Classify depth: quick / standard / debate</div>
+                        <div class="step">LLM rewrites query → 3 variants (keyword + semantic + method)</div>
+                        <div class="step">Retrieve sources (9-stage pipeline)</div>
+                        <div class="step">Plan answer outline (4-8 analytical bullets)</div>
+                        <div class="step">Generate answer (model chain with fallback)</div>
+                        <div class="step">Hallucination audit → rewrite if flagged</div>
+                        <div class="step">Return {answer, sources[], audit, confidence}</div>
+                    </div>
+                </div>
+                <div class="box narrow">
+                    <h3>🔒 Security</h3>
+                    <div class="file">server/security.py</div>
+                    <ul>
+                        <li>JWT auth + legacy hash</li>
+                        <li>Per-user rate limit (60 RPM)</li>
+                        <li>PII redaction (email, SSN, keys)</li>
+                        <li>CSP + HSTS headers</li>
+                        <li>Audit logging (rotating)</li>
+                        <li>RBAC (admin/user/anon)</li>
+                    </ul>
+                </div>
+                <div class="box narrow">
+                    <h3>🧠 Memory</h3>
+                    <div class="file">server/session_memory.py</div>
+                    <ul>
+                        <li>JSONL append-log</li>
+                        <li>Last 5 session summaries</li>
+                        <li>Topics + doc refs per session</li>
+                        <li>Auto-prune to 50 entries</li>
+                        <li>Injected into system prompt</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-arrow">▼</div>
+
+        <!-- LAYER 3: INTELLIGENCE -->
+        <div class="layer l-intel">
+            <div class="layer-label"><span class="dot"></span> Layer 3 — Intelligence Pipeline</div>
+            <div class="boxes">
+                <div class="box wide">
+                    <h3>🔍 Retrieval Engine <span class="badge badge-purple">939 lines</span></h3>
+                    <div class="file">server/chroma_backend.py</div>
+                    <div class="pipeline">
+                        <span class="stage">Intent Classify</span><span class="stage-arrow">→</span>
+                        <span class="stage">HyDE</span><span class="stage-arrow">→</span>
+                        <span class="stage">Embed (Gemini 768d)</span><span class="stage-arrow">→</span>
+                        <span class="stage">ChromaDB ANN</span><span class="stage-arrow">→</span>
+                        <span class="stage">BM25</span><span class="stage-arrow">→</span>
+                        <span class="stage">Hybrid Fusion</span><span class="stage-arrow">→</span>
+                        <span class="stage">MMR Diversity</span><span class="stage-arrow">→</span>
+                        <span class="stage">Rerank</span><span class="stage-arrow">→</span>
+                        <span class="stage">Stitch ±2</span>
+                    </div>
+                    <table class="score-table" style="margin-top: 12px;">
+                        <tr>
+                            <th>Intent</th>
+                            <th>Vector</th>
+                            <th>BM25</th>
+                            <th>Diversity</th>
+                        </tr>
+                        <tr>
+                            <td>Precise (methods, data)</td>
+                            <td>45%</td>
+                            <td>55%</td>
+                            <td>0.50</td>
+                        </tr>
+                        <tr>
+                            <td>Synthesis (compare, review)</td>
+                            <td>75%</td>
+                            <td>25%</td>
+                            <td>0.80</td>
+                        </tr>
+                        <tr>
+                            <td>Default (conceptual)</td>
+                            <td>65%</td>
+                            <td>35%</td>
+                            <td>0.65</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="box">
+                    <h3>✨ Generation</h3>
+                    <div class="file">server/backend_logic.py — 378 lines</div>
+                    <ul>
+                        <li>Model chain: flash → flash-lite</li>
+                        <li>Depth: quick (800t), standard (2Kt), debate (4.5Kt)</li>
+                        <li>Multi-pass: plan → generate → audit</li>
+                        <li>Context window check (1M tokens)</li>
+                        <li>Hallucination audit (claim ↔ source)</li>
+                        <li>Auto-correction of flagged passages</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-arrow">▼</div>
+
+        <!-- LAYER 4: DATA -->
+        <div class="layer l-data">
+            <div class="layer-label"><span class="dot"></span> Layer 4 — Data & Indexing</div>
+            <div class="boxes">
+                <div class="box wide">
+                    <h3>📄 Indexer <span class="badge badge-orange">1,839 lines</span></h3>
+                    <div class="file">chroma_index.py — setup() → scan_and_index() → finalize()</div>
+                    <ul>
+                        <li>15+ formats: PDF (PyMuPDF→pypdf→OCR), DOCX, XLSX, DTA, PPTX, Code, ZIP...</li>
+                        <li>Semantic chunking: paragraph similarity > 0.15 = same topic</li>
+                        <li>Contextual headers: [Title | Section] prepended before embedding</li>
+                        <li>SHA-256 dedup with mtime-accelerated manifest</li>
+                        <li>26 metadata fields per chunk (topic, tier, family, year, author...)</li>
+                        <li>Crash-safe: manifest saved inside flush_batch()</li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <h3>🗄️ ChromaDB</h3>
+                    <div class="file">3 collections</div>
+                    <table class="score-table">
+                        <tr>
+                            <th>Collection</th>
+                            <th>Contents</th>
+                            <th>Vectors</th>
+                        </tr>
+                        <tr>
+                            <td>edith_docs</td>
+                            <td>Chunks (~1800 chars)</td>
+                            <td>✅ 768-dim</td>
+                        </tr>
+                        <tr>
+                            <td>_sections</td>
+                            <td>Full sections (≤ 8K)</td>
+                            <td>✅ 768-dim</td>
+                        </tr>
+                        <tr>
+                            <td>_metadata</td>
+                            <td>GIS/binary stubs</td>
+                            <td>Auto</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="box">
+                    <h3>🔢 Embeddings</h3>
+                    <div class="file">Asymmetric embedding</div>
+                    <table class="score-table">
+                        <tr>
+                            <th>Model</th>
+                            <th>Dims</th>
+                            <th>Use</th>
+                        </tr>
+                        <tr>
+                            <td>gemini-embedding-001</td>
+                            <td>768</td>
+                            <td>Primary</td>
+                        </tr>
+                        <tr>
+                            <td>all-MiniLM-L6-v2</td>
+                            <td>384</td>
+                            <td>Fallback</td>
+                        </tr>
+                    </table>
+                    <ul style="margin-top: 6px;">
+                        <li>Index: RETRIEVAL_DOCUMENT</li>
+                        <li>Query: RETRIEVAL_QUERY</li>
+                        <li>Dimension mismatch → new collection</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-arrow">▼</div>
+
+        <!-- LAYER 5: TRAINING -->
+        <div class="layer l-train">
+            <div class="layer-label"><span class="dot"></span> Layer 5 — Training Loop</div>
+            <div class="boxes">
+                <div class="box wide">
+                    <h3>🧬 Dual Brain Engine <span class="badge badge-pink">522 lines</span></h3>
+                    <div class="file">pipelines/dual_brain.py</div>
+                    <div class="train-flow">
+                        <span class="train-node">Winnie-O<br /><small>ft:gpt-4o-mini</small></span>
+                        <span class="train-arrow">↔</span>
+                        <span class="train-node">Winnie-G<br /><small>gemini-2.0-flash</small></span>
+                        <span class="train-arrow">→</span>
+                        <span class="train-node">Judge<br /><small>6 signals</small></span>
+                        <span class="train-arrow">→</span>
+                        <span class="train-node">Consensus<br /><small>→ sharpened</small></span>
+                        <span class="train-arrow">+</span>
+                        <span class="train-node">GPT-4o Judge<br /><small>→ contrastive</small></span>
+                    </div>
+                    <table class="score-table" style="margin-top: 10px;">
+                        <tr>
+                            <th>Signal</th>
+                            <th>With Evidence</th>
+                            <th>Without</th>
+                        </tr>
+                        <tr>
+                            <td>Claim similarity</td>
+                            <td>25%</td>
+                            <td>30%</td>
+                        </tr>
+                        <tr>
+                            <td>Evidence support</td>
+                            <td>25%</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>Keyword containment</td>
+                            <td>20%</td>
+                            <td>30%</td>
+                        </tr>
+                        <tr>
+                            <td>Number overlap</td>
+                            <td>15%</td>
+                            <td>15%</td>
+                        </tr>
+                        <tr>
+                            <td>Citation overlap</td>
+                            <td>10%</td>
+                            <td>15%</td>
+                        </tr>
+                        <tr>
+                            <td>Word overlap</td>
+                            <td>5%</td>
+                            <td>10%</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="box">
+                    <h3>📊 Training Data</h3>
+                    <div class="file">edith_master_train.jsonl — 3.8 MB</div>
+                    <table class="score-table">
+                        <tr>
+                            <th>Tier</th>
+                            <th>Source</th>
+                        </tr>
+                        <tr>
+                            <td>🟢 human_correction</td>
+                            <td>User feedback</td>
+                        </tr>
+                        <tr>
+                            <td>🟢 sharpened</td>
+                            <td>Consensus + verified</td>
+                        </tr>
+                        <tr>
+                            <td>🟡 contrastive</td>
+                            <td>Disagreement winner</td>
+                        </tr>
+                        <tr>
+                            <td>🟠 unverified</td>
+                            <td>Consensus, no evidence</td>
+                        </tr>
+                        <tr>
+                            <td>🔴 autolearn</td>
+                            <td>System-generated</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="box narrow">
+                    <h3>🎯 Fine-Tuning</h3>
+                    <ul>
+                        <li>OpenAI: gpt-4o-mini<br /><small style="color:#64748b">scripts/train_winnie.py</small></li>
+                        <li>Gemini: flash-001<br /><small style="color:#64748b">scripts/train_gemini.py</small></li>
+                        <li>OAuth2 for Gemini tuning</li>
+                        <li>Batch 4, 3 epochs, LR 1.0x</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div style="text-align:center; padding: 30px 0 40px; color: #334155; font-size: 0.75rem;">
+        Edith Architecture Map · Generated 2026-02-19 · 163 tests passing
+    </div>
+
+</body>
+
+</html>

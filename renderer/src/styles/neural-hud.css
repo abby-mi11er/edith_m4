@@ -1,0 +1,807 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Neural Health HUD — Glassmorphic Brain Dashboard
+   ═══════════════════════════════════════════════════════════════════ */
+
+.neural-hud {
+    --hud-cyan: #00e5ff;
+    --hud-purple: #b388ff;
+    --hud-amber: #ffab40;
+    --hud-red: #ff5252;
+    --hud-green: #69f0ae;
+    --hud-glass: rgba(13, 17, 23, 0.72);
+    --hud-glass-border: rgba(255, 255, 255, 0.08);
+    --hud-glow: 0 0 30px rgba(0, 229, 255, 0.12);
+
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 24px;
+    gap: 20px;
+    overflow-y: auto;
+    background: radial-gradient(ellipse at 20% 0%, rgba(0, 229, 255, 0.04) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 100%, rgba(179, 136, 255, 0.04) 0%, transparent 60%),
+        var(--bg-primary, #FFFFFF);
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--text-primary, #1E293B);
+}
+
+/* ── Header ─────────────────────────────────────────────────────── */
+
+.neural-hud__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+}
+
+.neural-hud__title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.neural-hud__title-icon {
+    font-size: 24px;
+    animation: hud-pulse-icon 3s ease-in-out infinite;
+}
+
+.neural-hud__timestamp {
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-secondary, #7d8590);
+    opacity: 0.7;
+}
+
+/* ── Glass Card Base ────────────────────────────────────────────── */
+
+.hud-card {
+    background: var(--hud-glass);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    border: 1px solid var(--hud-glass-border);
+    border-radius: 16px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.hud-card:hover {
+    border-color: rgba(0, 229, 255, 0.15);
+    box-shadow: var(--hud-glow);
+}
+
+.hud-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.3), transparent);
+    opacity: 0.6;
+}
+
+.hud-card__title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary, #7d8590);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ── Grid Layout ────────────────────────────────────────────────── */
+
+.neural-hud__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+@media (max-width: 900px) {
+    .neural-hud__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.neural-hud__grid--wide {
+    grid-column: 1 / -1;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   1. Brain State Ring
+   ═══════════════════════════════════════════════════════════════════ */
+
+.brain-ring {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.brain-ring__svg-wrap {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+}
+
+.brain-ring__circle-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.06);
+    stroke-width: 6;
+}
+
+.brain-ring__circle-fg {
+    fill: none;
+    stroke-width: 6;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+        stroke 0.6s ease;
+    filter: drop-shadow(0 0 8px currentColor);
+}
+
+.brain-ring__label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.brain-ring__state {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.brain-ring__sub {
+    font-size: 10px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.brain-ring__details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.brain-ring__detail-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.brain-ring__detail-label {
+    color: var(--text-secondary);
+}
+
+.brain-ring__detail-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   2. Lobe Status Grid
+   ═══════════════════════════════════════════════════════════════════ */
+
+.lobe-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.lobe-card {
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+}
+
+.lobe-card--active {
+    border-color: rgba(0, 229, 255, 0.2);
+}
+
+.lobe-card--active::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--hud-cyan);
+    box-shadow: 0 0 8px var(--hud-cyan);
+    animation: hud-dot-pulse 2s ease-in-out infinite;
+}
+
+.lobe-card__name {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.lobe-card__status {
+    font-size: 18px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.lobe-card__sub {
+    font-size: 10px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   3. Bolt SSD Gauge
+   ═══════════════════════════════════════════════════════════════════ */
+
+.bolt-gauge {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.bolt-gauge__arc-wrap {
+    width: 100px;
+    height: 60px;
+    flex-shrink: 0;
+}
+
+.bolt-gauge__arc-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.06);
+    stroke-width: 8;
+    stroke-linecap: round;
+}
+
+.bolt-gauge__arc-fg {
+    fill: none;
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s ease, stroke 0.6s ease;
+    filter: drop-shadow(0 0 6px currentColor);
+}
+
+.bolt-gauge__info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.bolt-gauge__label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.bolt-gauge__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    width: fit-content;
+}
+
+.bolt-gauge__status--connected {
+    background: rgba(105, 240, 174, 0.12);
+    color: var(--hud-green);
+    border: 1px solid rgba(105, 240, 174, 0.2);
+}
+
+.bolt-gauge__status--disconnected {
+    background: rgba(255, 82, 82, 0.12);
+    color: var(--hud-red);
+    border: 1px solid rgba(255, 82, 82, 0.2);
+}
+
+.bolt-gauge__stat {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   4. Synapse Health
+   ═══════════════════════════════════════════════════════════════════ */
+
+.synapse-health__bar-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.synapse-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.synapse-bar__label {
+    width: 100px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.synapse-bar__track {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.synapse-bar__fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+}
+
+.synapse-bar__fill::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -1px;
+    bottom: -1px;
+    width: 8px;
+    border-radius: 50%;
+    background: inherit;
+    filter: blur(4px);
+}
+
+.synapse-bar__value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    width: 36px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   5. Weak Claims
+   ═══════════════════════════════════════════════════════════════════ */
+
+.weak-claims__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.weak-claim {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 171, 64, 0.06);
+    border: 1px solid rgba(255, 171, 64, 0.1);
+    font-size: 12px;
+    line-height: 1.5;
+    animation: hud-fade-in 0.5s ease-out;
+}
+
+.weak-claim__icon {
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.weak-claim__text {
+    color: var(--text-secondary);
+}
+
+.weak-claims__empty {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 13px;
+    padding: 20px;
+    opacity: 0.6;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   6. Paradigm Toggle
+   ═══════════════════════════════════════════════════════════════════ */
+
+.paradigm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.paradigm-btn {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+    font-family: inherit;
+}
+
+.paradigm-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.paradigm-btn--active {
+    background: rgba(179, 136, 255, 0.1);
+    border-color: rgba(179, 136, 255, 0.3);
+    color: var(--hud-purple);
+    box-shadow: 0 0 20px rgba(179, 136, 255, 0.08);
+}
+
+.paradigm-btn__name {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.paradigm-btn__desc {
+    font-size: 10px;
+    opacity: 0.7;
+    line-height: 1.4;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   7. Logic Pulse — Connectome Audit Visualization
+   ═══════════════════════════════════════════════════════════════════ */
+
+.logic-pulse {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.logic-pulse__waveform {
+    flex: 1;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.logic-pulse__bar {
+    flex: 1;
+    border-radius: 2px;
+    transition: height 0.3s ease, background 0.6s ease;
+    min-height: 3px;
+}
+
+/* Pulse states from connectome.audit().hud_action */
+.logic-pulse--glow .logic-pulse__bar {
+    background: var(--hud-cyan);
+    box-shadow: 0 0 6px var(--hud-cyan);
+}
+
+.logic-pulse--wiggle .logic-pulse__bar {
+    background: var(--hud-amber);
+    animation: hud-wiggle 0.4s ease-in-out infinite alternate;
+}
+
+.logic-pulse--dim .logic-pulse__bar {
+    background: var(--hud-red);
+    opacity: 0.4;
+}
+
+.logic-pulse--none .logic-pulse__bar {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.logic-pulse__verdict {
+    width: 90px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.logic-pulse__confidence {
+    font-size: 22px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.logic-pulse__action {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+    color: var(--text-secondary);
+}
+
+.logic-pulse__last-claim {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-style: italic;
+    line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   8. Metabolic Stream — Bolt Throughput
+   ═══════════════════════════════════════════════════════════════════ */
+
+.metabolic-stream {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.metabolic-stream__flow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.metabolic-stream__pipe {
+    flex: 1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.metabolic-stream__pipe-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--hud-cyan), var(--hud-purple));
+    position: relative;
+    transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.metabolic-stream__pipe-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -40px;
+    width: 40px;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: hud-data-flow 2s linear infinite;
+}
+
+.metabolic-stream__speed {
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--hud-cyan);
+    white-space: nowrap;
+    min-width: 80px;
+    text-align: right;
+}
+
+.metabolic-stream__label-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.metabolic-stream__prefetch {
+    margin-top: 4px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(0, 229, 255, 0.04);
+    border: 1px solid rgba(0, 229, 255, 0.08);
+    font-size: 11px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.metabolic-stream__prefetch-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--hud-cyan);
+    animation: hud-dot-pulse 1.5s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   9. Ghost Alert — Shadow Discovery Omitted Variables
+   ═══════════════════════════════════════════════════════════════════ */
+
+.ghost-alert__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ghost-card {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(179, 136, 255, 0.05);
+    border: 1px solid rgba(179, 136, 255, 0.1);
+    animation: hud-fade-in 0.6s ease-out;
+}
+
+.ghost-card__icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.ghost-card__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.ghost-card__variable {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--hud-purple);
+    margin-bottom: 4px;
+}
+
+.ghost-card__reason {
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.ghost-card__severity {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-top: 6px;
+}
+
+.ghost-card__severity--high {
+    background: rgba(255, 82, 82, 0.12);
+    color: var(--hud-red);
+}
+
+.ghost-card__severity--moderate {
+    background: rgba(255, 171, 64, 0.12);
+    color: var(--hud-amber);
+}
+
+.ghost-card__severity--low {
+    background: rgba(105, 240, 174, 0.12);
+    color: var(--hud-green);
+}
+
+.ghost-alert__empty {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    opacity: 0.6;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Animations
+   ═══════════════════════════════════════════════════════════════════ */
+
+@keyframes hud-pulse-icon {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.7;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes hud-dot-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(0.7);
+    }
+}
+
+@keyframes hud-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes hud-ring-rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes hud-wiggle {
+    0% {
+        transform: translateX(-1px) scaleY(0.95);
+    }
+
+    100% {
+        transform: translateX(1px) scaleY(1.05);
+    }
+}
+
+@keyframes hud-data-flow {
+    0% {
+        left: -40px;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+/* Offline state */
+.hud-card--offline {
+    opacity: 0.5;
+}
+
+.hud-card--offline::before {
+    background: linear-gradient(90deg, transparent, rgba(255, 82, 82, 0.3), transparent);
+}
+
+/* Status colors */
+.hud-status--active {
+    color: var(--hud-cyan);
+}
+
+.hud-status--dream {
+    color: var(--hud-purple);
+}
+
+.hud-status--idle {
+    color: var(--hud-amber);
+}
+
+.hud-status--offline {
+    color: var(--hud-red);
+}

@@ -1,0 +1,618 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Sensory Engineering — Premium Apple-Feel CSS
+   Glassmorphism · Spring Transitions · P-Value Highlighting ·
+   Ghost Drafting · Grounding Pebbles · Defense Needle
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Glassmorphic Depth ─────────────────────────────────────── */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(24px) saturate(1.4);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    box-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.glass-panel--warm {
+    background: rgba(245, 222, 179, 0.04);
+    border-color: rgba(245, 222, 179, 0.08);
+}
+
+.glass-panel--frost {
+    background: rgba(124, 200, 227, 0.03);
+    border-color: rgba(124, 200, 227, 0.08);
+}
+
+/* ── 2. Spring-Loaded Animations ───────────────────────────────── */
+@keyframes spring-bloom {
+    0% {
+        transform: scale(0.85);
+        opacity: 0.5;
+    }
+
+    40% {
+        transform: scale(1.08);
+    }
+
+    70% {
+        transform: scale(0.97);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes spring-snap {
+    0% {
+        transform: scale(1.15);
+    }
+
+    50% {
+        transform: scale(0.95);
+    }
+
+    75% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes spring-bounce-in {
+    0% {
+        transform: translateY(20px) scale(0.9);
+        opacity: 0;
+    }
+
+    40% {
+        transform: translateY(-4px) scale(1.02);
+    }
+
+    70% {
+        transform: translateY(2px) scale(0.99);
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes magnetic-snap {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    30% {
+        transform: translate(-2px, -2px);
+    }
+
+    60% {
+        transform: translate(1px, 1px);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes galaxy-drift {
+
+    0%,
+    100% {
+        transform: translateX(0) translateY(0);
+    }
+
+    25% {
+        transform: translateX(2px) translateY(-1px);
+    }
+
+    50% {
+        transform: translateX(-1px) translateY(2px);
+    }
+
+    75% {
+        transform: translateX(1px) translateY(-2px);
+    }
+}
+
+.spring-bloom {
+    animation: spring-bloom 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.spring-snap {
+    animation: spring-snap 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.spring-bounce {
+    animation: spring-bounce-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.magnetic-snap {
+    animation: magnetic-snap 0.2s ease-out;
+}
+
+/* ── 3. P-Value Highlighting ──────────────────────────────────── */
+/* Green glow for p < 0.05 */
+.pval-significant {
+    background: linear-gradient(90deg, rgba(34, 197, 94, 0.12), rgba(34, 197, 94, 0.05));
+    border-radius: 3px;
+    padding: 0 3px;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.15);
+    animation: pval-pulse-green 2s ease-in-out infinite;
+}
+
+@keyframes pval-pulse-green {
+
+    0%,
+    100% {
+        box-shadow: 0 0 4px rgba(34, 197, 94, 0.1);
+    }
+
+    50% {
+        box-shadow: 0 0 12px rgba(34, 197, 94, 0.25);
+    }
+}
+
+/* Amber strike-through for p > 0.10 */
+.pval-insignificant {
+    color: var(--text-tertiary, #888);
+    text-decoration: line-through;
+    text-decoration-color: rgba(245, 158, 11, 0.5);
+    text-decoration-thickness: 1.5px;
+    opacity: 0.75;
+}
+
+/* Marginal p: 0.05 < p < 0.10 */
+.pval-marginal {
+    background: rgba(245, 158, 11, 0.08);
+    border-radius: 3px;
+    padding: 0 3px;
+    border-bottom: 1px dashed rgba(245, 158, 11, 0.4);
+}
+
+/* ── 4. Ghost Drafting ────────────────────────────────────────── */
+.ghost-draft-container {
+    position: relative;
+}
+
+.ghost-draft-text {
+    opacity: 0.2;
+    color: var(--text-tertiary, #888);
+    font-style: italic;
+    pointer-events: none;
+    position: absolute;
+    white-space: pre-wrap;
+    transition: opacity 0.3s ease;
+}
+
+.ghost-draft-container:hover .ghost-draft-text {
+    opacity: 0.4;
+}
+
+.ghost-draft-accept-hint {
+    position: absolute;
+    right: 8px;
+    bottom: 4px;
+    font-size: 10px;
+    color: var(--text-tertiary, #666);
+    opacity: 0;
+    transition: opacity 0.2s;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.ghost-draft-container:hover .ghost-draft-accept-hint {
+    opacity: 0.7;
+}
+
+/* ── 5. Grounding Pebble (citation preview card) ──────────────── */
+.grounding-pebble {
+    position: absolute;
+    z-index: 200;
+    width: 340px;
+    max-height: 200px;
+    overflow: hidden;
+    padding: 16px;
+    background: rgba(26, 26, 46, 0.92);
+    backdrop-filter: blur(20px) saturate(1.3);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    border: 1px solid rgba(124, 200, 227, 0.15);
+    border-radius: 14px;
+    box-shadow:
+        0 8px 40px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(124, 200, 227, 0.08);
+    animation: spring-bounce-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.grounding-pebble__source {
+    font-size: 10px;
+    color: var(--accent, #7ec8e3);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.grounding-pebble__text {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-secondary, #ccc);
+}
+
+.grounding-pebble__bibtex {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 10px;
+    font-family: 'SF Mono', monospace;
+    color: var(--text-tertiary, #888);
+}
+
+/* ── 6. Defense Needle (adversarial claim marker) ─────────────── */
+.defense-needle {
+    position: relative;
+    border-left: 3px solid rgba(239, 68, 68, 0.6);
+    padding-left: 12px;
+    margin: 4px 0;
+    animation: needle-pulse 2s ease-in-out infinite;
+}
+
+.defense-needle::before {
+    content: '';
+    position: absolute;
+    left: -18px;
+    top: 0;
+    font-size: 12px;
+    animation: needle-glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes needle-pulse {
+
+    0%,
+    100% {
+        border-left-color: rgba(239, 68, 68, 0.4);
+    }
+
+    50% {
+        border-left-color: rgba(239, 68, 68, 0.8);
+    }
+}
+
+@keyframes needle-glow {
+    from {
+        opacity: 0.5;
+        text-shadow: none;
+    }
+
+    to {
+        opacity: 1;
+        text-shadow: 0 0 6px rgba(239, 68, 68, 0.5);
+    }
+}
+
+/* ── 7. Methodology Ancestry Tooltip ──────────────────────────── */
+.method-ancestry {
+    position: absolute;
+    z-index: 150;
+    min-width: 280px;
+    padding: 14px 16px;
+    background: rgba(26, 26, 46, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(124, 200, 227, 0.12);
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    animation: spring-bloom 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.method-ancestry__title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent, #7ec8e3);
+    margin-bottom: 4px;
+}
+
+.method-ancestry__field {
+    font-size: 10px;
+    color: var(--text-tertiary, #888);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+}
+
+.method-ancestry__desc {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text-secondary, #ccc);
+}
+
+.method-ancestry__lineage {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.method-ancestry__tag {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: rgba(124, 200, 227, 0.1);
+    color: var(--accent, #7ec8e3);
+}
+
+/* ── 8. Confidence-Weighted Typography ────────────────────────── */
+.confidence-high {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-primary, #e5e5f0);
+}
+
+.confidence-moderate {
+    font-weight: 400;
+    color: var(--text-secondary, #ccc);
+}
+
+.confidence-low {
+    font-weight: 300;
+    opacity: 0.7;
+    color: var(--text-tertiary, #999);
+    letter-spacing: 0.01em;
+}
+
+.confidence-speculative {
+    font-weight: 300;
+    font-style: italic;
+    opacity: 0.5;
+    color: var(--text-tertiary, #888);
+    letter-spacing: 0.02em;
+}
+
+/* ── 9. Galaxy Node Styles (Atlas) ────────────────────────────── */
+.atlas-node {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.3s ease;
+}
+
+.atlas-node--entering {
+    animation: spring-bloom 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.atlas-node--ghost {
+    opacity: 0.3;
+    filter: blur(0.8px);
+    animation: galaxy-drift 8s ease-in-out infinite;
+}
+
+.atlas-node--ghost:hover {
+    opacity: 0.8;
+    filter: blur(0);
+    transform: scale(1.1);
+}
+
+/* ── 10. LOD Levels (Level of Detail) ─────────────────────────── */
+.lod-galaxy .atlas-node__label {
+    display: none;
+}
+
+.lod-galaxy .atlas-node {
+    transform: scale(0.6);
+}
+
+.lod-cluster .atlas-node__label {
+    font-size: 9px;
+    opacity: 0.6;
+    max-width: 60px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lod-star .atlas-node__label {
+    font-size: 11px;
+    opacity: 1;
+    max-width: 200px;
+}
+
+.lod-star .atlas-node {
+    transform: scale(1.3);
+}
+
+/* ── 11. Inertial Canvas Container ────────────────────────────── */
+.inertial-canvas {
+    cursor: grab;
+    overflow: hidden;
+    touch-action: none;
+    will-change: transform;
+}
+
+.inertial-canvas--dragging {
+    cursor: grabbing;
+}
+
+.inertial-canvas__world {
+    transition: none;
+    will-change: transform;
+}
+
+/* ── 12. Variable Scrub Indicator ─────────────────────────────── */
+.scrub-indicator {
+    position: absolute;
+    left: -24px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 40px;
+    border-radius: 2px;
+    background: linear-gradient(to bottom, #22c55e, #eab308, #ef4444);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.scrub-indicator--active {
+    opacity: 1;
+    animation: spring-snap 0.2s ease;
+}
+
+.scrub-value {
+    position: absolute;
+    left: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'SF Mono', monospace;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    white-space: nowrap;
+}
+
+.scrub-value--green {
+    color: #22c55e;
+}
+
+.scrub-value--amber {
+    color: #eab308;
+}
+
+.scrub-value--red {
+    color: #ef4444;
+}
+
+/* ── 13. Haptic Detent Marker ─────────────────────────────────── */
+.haptic-detent {
+    position: relative;
+}
+
+.haptic-detent::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border: 2px solid rgba(124, 200, 227, 0.3);
+    border-radius: 8px;
+    opacity: 0;
+    pointer-events: none;
+    animation: none;
+}
+
+.haptic-detent--triggered::after {
+    opacity: 1;
+    animation: magnetic-snap 0.25s ease-out;
+}
+
+/* ── 14. Unit-Match Warning ───────────────────────────────────── */
+.unit-mismatch-warning {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    border-radius: 8px;
+    font-size: 12px;
+    color: #f59e0b;
+    animation: spring-bounce-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.unit-mismatch-warning__icon {
+    font-size: 16px;
+    animation: needle-glow 1.5s ease-in-out infinite alternate;
+}
+
+/* ── 15. Mode Keyboard Hints ─────────────────────────────────── */
+.mode-switcher__kbd {
+    font-size: 9px;
+    padding: 1px 4px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-tertiary, #666);
+    font-family: 'SF Mono', monospace;
+    margin-left: 4px;
+}
+
+/* ── 16. State Weld Toast ────────────────────────────────────── */
+.state-weld-toast {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: rgba(26, 26, 46, 0.95);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    border-radius: 12px;
+    color: #22c55e;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 9999;
+    animation: spring-bounce-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 8px 32px rgba(34, 197, 94, 0.1);
+}
+
+.state-weld-toast__icon {
+    font-size: 16px;
+}
+
+.state-weld-indicator {
+    position: fixed;
+    bottom: 8px;
+    right: 8px;
+    z-index: 70;
+}
+
+.state-weld-indicator__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(34, 197, 94, 0.4);
+    display: block;
+}
+
+/* ── 17. Panel Scroll Containers ─────────────────────────────── */
+[data-panel-id] {
+    scroll-behavior: smooth;
+    overscroll-behavior: contain;
+}
+
+/* ── 18. Focus Ring Enhancement ──────────────────────────────── */
+.mode-switcher__btn:focus-visible,
+.mode__tab:focus-visible {
+    outline: 2px solid var(--accent, #7ec8e3);
+    outline-offset: 2px;
+}
+
+/* ── 19. Reduced Motion Override ─────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+
+    .spring-bloom,
+    .spring-snap,
+    .spring-bounce,
+    .magnetic-snap,
+    .soul-gauge__bar,
+    .soul-gauge__dot,
+    .pval-significant,
+    .socratic-border--flow,
+    .socratic-border--contradiction,
+    .atlas-node--ghost {
+        animation: none !important;
+    }
+
+    .mode-container>* {
+        animation: none !important;
+    }
+}

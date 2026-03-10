@@ -1,0 +1,104 @@
+{
+  "name": "edith-desktop-shell",
+  "version": "1.0.0",
+  "description": "Electron shell for Edith local research assistant",
+  "author": "Edith Desktop",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "dev": "electron .",
+    "lint:main": "node --check main.js && node --check preload.js && node --check setup.js && node --check scripts/notarize.js && node --check scripts/after-pack.js",
+    "pack:mac": "electron-builder --mac --dir",
+    "dist:mac": "electron-builder --mac dmg zip",
+    "dist:mas": "electron-builder --mac mas"
+  },
+  "build": {
+    "appId": "com.edith.desktop",
+    "productName": "Edith",
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "setup.html",
+      "setup.js",
+      "driveDetection.js",
+      "electron_improvements.js",
+      "package.json",
+      "scripts/**",
+      "entitlements.mac.plist",
+      "entitlements.mac.inherit.plist"
+    ],
+    "extraResources": [
+      {
+        "from": "extraResources/edith_backend",
+        "to": "edith_backend",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../server",
+        "to": "edith_backend/server",
+        "filter": [
+          "**/*.py",
+          "!__pycache__/**"
+        ]
+      },
+      {
+        "from": "../renderer/dist",
+        "to": "edith_backend/renderer/dist",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../",
+        "to": "edith_backend",
+        "filter": [
+          "desktop_launcher.py",
+          "requirements.txt",
+          ".env.example",
+          "README.md"
+        ]
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "identity": null,
+      "hardenedRuntime": true,
+      "entitlements": "entitlements.mac.plist",
+      "entitlementsInherit": "entitlements.mac.inherit.plist",
+      "gatekeeperAssess": false,
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "mas": {
+      "entitlements": "entitlements.mas.plist",
+      "entitlementsInherit": "entitlements.mas.inherit.plist",
+      "hardenedRuntime": false,
+      "target": [
+        "mas"
+      ]
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://github.com/edith-research/edith_safe_chat/releases/latest/download"
+      }
+    ],
+    "afterPack": "scripts/after-pack.js",
+    "afterSign": "scripts/notarize.js"
+  },
+  "devDependencies": {
+    "@electron/notarize": "^3.1.0",
+    "electron": "^40.4.1",
+    "electron-builder": "^26.7.0"
+  }
+}

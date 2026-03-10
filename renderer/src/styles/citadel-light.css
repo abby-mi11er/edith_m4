@@ -1,0 +1,505 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Citadel Light — Glassmorphic Bioluminescence
+   ═══════════════════════════════════════════════════════════════════
+   A peaceful, translucent light-field interface where every glow
+   represents a real metabolic process. No neon—organic, warm, alive.
+
+   Bioluminescent Fiber System:
+     --bio-cerulean:  3,100 MB/s deep flow (calm, steady)
+     --bio-amber:     Logic contradiction detected (gentle warning)
+     --bio-gold:      Dream engine discovery (soft celebration)
+     --bio-sage:      Default idle state (natural, restful)
+
+   Apply to any panel:  class="citadel-light"
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Luminescence Variables ─────────────────────────────────────── */
+
+.citadel-light {
+    /* Bioluminescent palette — soft, organic, peaceful */
+    --bio-cerulean: #7ec8e3;
+    --bio-cerulean-soft: rgba(126, 200, 227, 0.12);
+    --bio-amber: #e8b86d;
+    --bio-amber-soft: rgba(232, 184, 109, 0.12);
+    --bio-gold: #d4a856;
+    --bio-gold-soft: rgba(212, 168, 86, 0.10);
+    --bio-sage: #8fbc8f;
+    --bio-sage-soft: rgba(143, 188, 143, 0.10);
+    --bio-rose: #d4a0a0;
+    --bio-rose-soft: rgba(212, 160, 160, 0.08);
+    --bio-lavender: #b8a9c9;
+    --bio-lavender-soft: rgba(184, 169, 201, 0.10);
+
+    /* Glass — warm, translucent, alive */
+    --bio-glass: rgba(255, 253, 250, 0.78);
+    --bio-glass-hover: rgba(255, 253, 250, 0.88);
+    --bio-glass-border: rgba(0, 0, 0, 0.06);
+    --bio-glass-blur: blur(24px) saturate(1.3);
+
+    /* Canvas — the light field */
+    --bio-bg: #faf9f7;
+    --bio-bg-warm: #f5f3ef;
+    --bio-surface: rgba(255, 254, 252, 0.92);
+
+    /* Text — warm, readable */
+    --bio-text: #3d3833;
+    --bio-text-muted: #8a8279;
+    --bio-text-faint: #b8b0a5;
+
+    /* Glow — the life force */
+    --bio-glow-cerulean: 0 0 20px rgba(126, 200, 227, 0.15), 0 0 40px rgba(126, 200, 227, 0.06);
+    --bio-glow-amber: 0 0 20px rgba(232, 184, 109, 0.15), 0 0 40px rgba(232, 184, 109, 0.06);
+    --bio-glow-gold: 0 0 20px rgba(212, 168, 86, 0.12), 0 0 40px rgba(212, 168, 86, 0.05);
+    --bio-glow-sage: 0 0 20px rgba(143, 188, 143, 0.12), 0 0 40px rgba(143, 188, 143, 0.05);
+
+    /* Shadows — warm, organic */
+    --bio-shadow: 0 2px 8px rgba(60, 50, 40, 0.04), 0 1px 3px rgba(60, 50, 40, 0.03);
+    --bio-shadow-lg: 0 8px 32px rgba(60, 50, 40, 0.06), 0 2px 8px rgba(60, 50, 40, 0.03);
+
+    /* Fiber border width */
+    --bio-fiber-width: 1.5px;
+}
+
+/* ── Base Reset for Light Panels ────────────────────────────────── */
+
+.citadel-light {
+    background: var(--bio-bg);
+    color: var(--bio-text);
+}
+
+/* Override the dark radial gradients */
+.citadel-light.neural-hud {
+    background: radial-gradient(ellipse at 20% 0%, rgba(126, 200, 227, 0.06) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 100%, rgba(184, 169, 201, 0.06) 0%, transparent 60%),
+        var(--bio-bg);
+    color: var(--bio-text);
+}
+
+.citadel-light.socratic-chamber {
+    background: radial-gradient(ellipse at 30% 0%, rgba(184, 169, 201, 0.06) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 100%, rgba(232, 184, 109, 0.04) 0%, transparent 60%),
+        var(--bio-bg);
+    color: var(--bio-text);
+}
+
+/* Timestamp and header text */
+.citadel-light .neural-hud__timestamp,
+.citadel-light .socratic-chamber__subtitle {
+    color: var(--bio-text-faint);
+}
+
+/* Brain ring circle bg for light mode */
+.citadel-light .brain-ring__circle-bg {
+    stroke: rgba(0, 0, 0, 0.05);
+}
+
+/* Bolt gauge arc bg */
+.citadel-light .bolt-gauge__arc-bg {
+    stroke: rgba(0, 0, 0, 0.06);
+}
+
+/* ── Grain Texture Overlay ──────────────────────────────────────── */
+
+.citadel-light::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    opacity: 0.025;
+    z-index: 9999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 128px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Glass Card — The Translucent Pane
+   ═══════════════════════════════════════════════════════════════════ */
+
+.citadel-light .hud-card,
+.citadel-light .socratic-card,
+.bio-glass-card {
+    background: var(--bio-glass);
+    backdrop-filter: var(--bio-glass-blur);
+    -webkit-backdrop-filter: var(--bio-glass-blur);
+    border: var(--bio-fiber-width) solid var(--bio-glass-border);
+    border-radius: 16px;
+    box-shadow: var(--bio-shadow);
+    transition: border-color 0.8s ease, box-shadow 0.8s ease, background 0.4s ease;
+}
+
+.citadel-light .hud-card:hover,
+.citadel-light .socratic-card:hover,
+.bio-glass-card:hover {
+    background: var(--bio-glass-hover);
+    box-shadow: var(--bio-shadow-lg);
+}
+
+/* Kill the dark gradient shine line */
+.citadel-light .hud-card::before,
+.citadel-light .socratic-card::before {
+    background: linear-gradient(90deg, transparent, rgba(126, 200, 227, 0.15), transparent);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Bioluminescent Fiber Borders — State Reactive
+   ═══════════════════════════════════════════════════════════════════
+   These classes are set on the container based on backend state.
+   The border "breathes" with the system's metabolic rhythm.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Deep Flow — Bolt at full speed (3,100 MB/s) */
+.bio-state--flow .hud-card,
+.bio-state--flow .socratic-card,
+.bio-state--flow.bio-glass-card {
+    border-color: var(--bio-cerulean);
+    box-shadow: var(--bio-glow-cerulean);
+    animation: bio-breathe-cerulean 4s ease-in-out infinite;
+}
+
+/* Contradiction — connectome audit found a problem */
+.bio-state--contradiction .hud-card,
+.bio-state--contradiction .socratic-card,
+.bio-state--contradiction.bio-glass-card {
+    border-color: var(--bio-amber);
+    box-shadow: var(--bio-glow-amber);
+    animation: bio-breathe-amber 2.5s ease-in-out infinite;
+}
+
+/* Discovery — dream engine found a hidden bridge */
+.bio-state--discovery .hud-card,
+.bio-state--discovery .socratic-card,
+.bio-state--discovery.bio-glass-card {
+    border-color: var(--bio-gold);
+    box-shadow: var(--bio-glow-gold);
+    animation: bio-breathe-gold 3s ease-in-out infinite;
+}
+
+/* Idle — resting, natural state */
+.bio-state--idle .hud-card,
+.bio-state--idle .socratic-card,
+.bio-state--idle.bio-glass-card {
+    border-color: rgba(143, 188, 143, 0.2);
+    box-shadow: var(--bio-glow-sage);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Typography Overrides — Warm & Readable
+   ═══════════════════════════════════════════════════════════════════ */
+
+.citadel-light .hud-card__title,
+.citadel-light .socratic-card__title {
+    color: var(--bio-text-muted);
+}
+
+.citadel-light .brain-ring__state {
+    color: var(--bio-text);
+}
+
+.citadel-light .brain-ring__sub,
+.citadel-light .brain-ring__detail-label,
+.citadel-light .lobe-card__name,
+.citadel-light .lobe-card__sub,
+.citadel-light .synapse-bar__label,
+.citadel-light .weak-claim__text,
+.citadel-light .logic-pulse__action,
+.citadel-light .metabolic-stream__label-row,
+.citadel-light .ghost-card__reason,
+.citadel-light .needle-entry__text,
+.citadel-light .sage-avatar__field,
+.citadel-light .paradigm-btn__desc,
+.citadel-light .rigor-slider__label {
+    color: var(--bio-text-muted);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Color Softening — Replace harsh neon with organic bioluminescence
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Brain ring & state colors */
+.citadel-light .hud-status--active {
+    color: var(--bio-cerulean);
+}
+
+.citadel-light .hud-status--dream {
+    color: var(--bio-lavender);
+}
+
+.citadel-light .hud-status--idle {
+    color: var(--bio-sage);
+}
+
+.citadel-light .hud-status--offline {
+    color: var(--bio-rose);
+}
+
+/* Lobe active glow */
+.citadel-light .lobe-card--active {
+    border-color: rgba(126, 200, 227, 0.25);
+}
+
+.citadel-light .lobe-card--active::after {
+    background: var(--bio-cerulean);
+    box-shadow: 0 0 6px var(--bio-cerulean-soft);
+}
+
+/* Bolt SSD gauge */
+.citadel-light .bolt-gauge__status--connected {
+    background: var(--bio-sage-soft);
+    color: #5a8a5a;
+    border-color: rgba(143, 188, 143, 0.25);
+}
+
+.citadel-light .bolt-gauge__status--disconnected {
+    background: var(--bio-rose-soft);
+    color: #a07070;
+    border-color: rgba(212, 160, 160, 0.25);
+}
+
+/* Logic Pulse — softer states */
+.citadel-light .logic-pulse--glow .logic-pulse__bar {
+    background: var(--bio-cerulean);
+    box-shadow: 0 0 4px var(--bio-cerulean-soft);
+}
+
+.citadel-light .logic-pulse--wiggle .logic-pulse__bar {
+    background: var(--bio-amber);
+}
+
+.citadel-light .logic-pulse--dim .logic-pulse__bar {
+    background: var(--bio-rose);
+    opacity: 0.5;
+}
+
+.citadel-light .logic-pulse--none .logic-pulse__bar {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+/* Metabolic stream pipe */
+.citadel-light .metabolic-stream__pipe {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+.citadel-light .metabolic-stream__pipe-fill {
+    background: linear-gradient(90deg, var(--bio-cerulean), var(--bio-lavender));
+}
+
+.citadel-light .metabolic-stream__speed {
+    color: var(--bio-cerulean);
+}
+
+.citadel-light .metabolic-stream__prefetch {
+    background: var(--bio-cerulean-soft);
+    border-color: rgba(126, 200, 227, 0.15);
+}
+
+.citadel-light .metabolic-stream__prefetch-dot {
+    background: var(--bio-cerulean);
+}
+
+/* Synapse bars */
+.citadel-light .synapse-bar__track {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+/* Ghost cards */
+.citadel-light .ghost-card {
+    background: var(--bio-lavender-soft);
+    border-color: rgba(184, 169, 201, 0.15);
+}
+
+.citadel-light .ghost-card__variable {
+    color: #7a6b8a;
+}
+
+.citadel-light .ghost-card__severity--high {
+    background: var(--bio-rose-soft);
+    color: #a07070;
+}
+
+.citadel-light .ghost-card__severity--moderate {
+    background: var(--bio-amber-soft);
+    color: #8a7650;
+}
+
+.citadel-light .ghost-card__severity--low {
+    background: var(--bio-sage-soft);
+    color: #5a8a5a;
+}
+
+/* Weak claims */
+.citadel-light .weak-claim {
+    background: var(--bio-amber-soft);
+    border-color: rgba(232, 184, 109, 0.12);
+}
+
+/* Paradigm buttons */
+.citadel-light .paradigm-btn {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.06);
+    color: var(--bio-text-muted);
+}
+
+.citadel-light .paradigm-btn:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+.citadel-light .paradigm-btn--active {
+    background: var(--bio-lavender-soft);
+    border-color: rgba(184, 169, 201, 0.25);
+    color: #6b5b7b;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Socratic Chamber — Light Overrides
+   ═══════════════════════════════════════════════════════════════════ */
+
+.citadel-light .socratic-chamber {
+    background: var(--bio-bg);
+}
+
+.citadel-light .sage-avatar {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.05);
+}
+
+.citadel-light .sage-avatar--speaking {
+    border-color: rgba(184, 169, 201, 0.3);
+    box-shadow: 0 0 16px rgba(184, 169, 201, 0.1);
+}
+
+.citadel-light .sage-avatar--speaking .sage-avatar__wave-bar {
+    background: var(--bio-lavender);
+    box-shadow: 0 0 3px rgba(184, 169, 201, 0.3);
+}
+
+.citadel-light .sage-avatar__wave-bar {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+/* Rigor sliders */
+.citadel-light .rigor-slider__input {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+.citadel-light .rigor-slider__input::-webkit-slider-thumb {
+    background: var(--bio-lavender);
+    box-shadow: 0 0 6px rgba(184, 169, 201, 0.3);
+}
+
+.citadel-light .rigor-slider__value {
+    color: #6b5b7b;
+}
+
+/* Needle feed entries */
+.citadel-light .needle-entry {
+    background: rgba(0, 0, 0, 0.015);
+}
+
+.citadel-light .needle-entry--challenge {
+    border-left-color: var(--bio-amber);
+    background: var(--bio-amber-soft);
+}
+
+.citadel-light .needle-entry--defense {
+    border-left-color: var(--bio-sage);
+    background: var(--bio-sage-soft);
+}
+
+.citadel-light .needle-entry--probe {
+    border-left-color: var(--bio-lavender);
+    background: var(--bio-lavender-soft);
+}
+
+.citadel-light .needle-entry__highlight {
+    background: rgba(232, 184, 109, 0.15);
+    color: #8a7040;
+}
+
+/* Socratic input */
+.citadel-light .socratic-input__field {
+    background: rgba(255, 255, 255, 0.6);
+    border-color: rgba(0, 0, 0, 0.08);
+    color: var(--bio-text);
+}
+
+.citadel-light .socratic-input__field:focus {
+    border-color: rgba(184, 169, 201, 0.3);
+}
+
+.citadel-light .socratic-input__btn {
+    background: var(--bio-lavender-soft);
+    border-color: rgba(184, 169, 201, 0.2);
+    color: #6b5b7b;
+}
+
+.citadel-light .socratic-input__btn:hover {
+    background: rgba(184, 169, 201, 0.15);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Inner Element Overrides
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Sub-cards inside glass panes */
+.citadel-light .brain-ring__detail-row,
+.citadel-light .lobe-card {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.04);
+}
+
+.citadel-light .logic-pulse__last-claim {
+    background: rgba(0, 0, 0, 0.025);
+    color: var(--bio-text-muted);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Breathing Animations — The Living Pulse
+   ═══════════════════════════════════════════════════════════════════
+   Gentle, slow, organic. Like a sea creature's bioluminescence.
+   ═══════════════════════════════════════════════════════════════════ */
+
+@keyframes bio-breathe-cerulean {
+
+    0%,
+    100% {
+        border-color: rgba(126, 200, 227, 0.25);
+        box-shadow: 0 0 15px rgba(126, 200, 227, 0.08);
+    }
+
+    50% {
+        border-color: rgba(126, 200, 227, 0.45);
+        box-shadow: 0 0 25px rgba(126, 200, 227, 0.14);
+    }
+}
+
+@keyframes bio-breathe-amber {
+
+    0%,
+    100% {
+        border-color: rgba(232, 184, 109, 0.2);
+        box-shadow: 0 0 15px rgba(232, 184, 109, 0.08);
+    }
+
+    50% {
+        border-color: rgba(232, 184, 109, 0.4);
+        box-shadow: 0 0 25px rgba(232, 184, 109, 0.14);
+    }
+}
+
+@keyframes bio-breathe-gold {
+
+    0%,
+    100% {
+        border-color: rgba(212, 168, 86, 0.15);
+        box-shadow: 0 0 15px rgba(212, 168, 86, 0.06);
+    }
+
+    50% {
+        border-color: rgba(212, 168, 86, 0.35);
+        box-shadow: 0 0 25px rgba(212, 168, 86, 0.12);
+    }
+}

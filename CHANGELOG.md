@@ -1,0 +1,268 @@
+# CHANGELOG
+- **aac4524** audit: 11 bugs fixed, agentic architecture (7 new modules), CI hardened, launch readiness
+- **a4a0bad** Initial commit (Clean)
+- **a9c8e57** Finalize Edith Setup: Automation, Indexes, and Documentation
+- **0863f56** Training Prep: Added manual cases and updated task list
+- **5fcce22** feat(gotham): implement Academic Foundry architecture (Ontology, Pipelines, Apps)
+- **5403ea5** Phase 18: Training Winnie - SFT Dataset & Scripts
+- **0b2f0ee** Phase 19: Training Peanut - Graph Build & Feedback UI
+- **d7708e5** Phase 14: Galaxy View Analytics Fix
+- **aec5258** Codebase audit: 17 improvements across architecture, code quality, and features
+- **0206224** Codebase audit: 17 improvements — new edith/ package, Gemini entity extraction, incremental indexing, dual-brain judge upgrade, training pipeline, reading gaps UI, dashboard health panel
+- **675d835** Iterative dual-brain training: 4 rounds, 100 questions, 17 consensus pairs. Lowered agreement threshold 0.4→0.25
+- **e6c8d79** Add 100 USCIS civics training pairs + merge sharpening data — master now 157 examples
+- **93b64d4** feat: Phase 1 Pro UI — React workbench + dual-brain training data
+- **dc1df61** feat: consumer-grade features — drive detection, setup wizard, Cmd+K, indexing UX
+- **c81b16b** feat: 10 UX improvements — toast system, theme toggle, graph/map panels, explainability, cross-panel wiring, chat persistence, keyboard shortcuts, retry UI, dynamic welcome cards
+- **337a064** feat: Chat + Inspector citation wiring, emoji removal
+- **718db97** feat: Phase 1 — Left rail navigation + status pills
+- **9fbd07f** feat: Phase 2 — Evidence drawer, recovery UX, policy badges
+- **d6dc736** feat: Phase 3 — Inspector Upgrade
+- **667d877** Phase 4: Library Tab -- browse, filter, inspect 531 indexed docs
+- **3bb82e8** fix: add missing json import, project filter to GraphPanel/backend, topic/year filters to DatasetsPanel
+- **38288b7** fix: RunsPanel date parsing for compact ISO timestamps, Doctor loading state
+- **ff81c4a** Architecture audit: 8 critical fixes
+- **a31101d** feat: reasoning pipeline + audit + streaming + multi-turn
+- **2a71e5e** feat: Nobel-level training upgrades
+- **0b0ceb5** feat: ingest Deck 1 + launch winnie-v6 fine-tune on gpt-4o
+- **a08a0cc** deploy: winnie-v6 (ft:gpt-4o-2024-08-06:personal:winnie-v6:DAMsoklI)
+- **4d982ee** training: all 17 Anki decks converted + master v7 training set
+- **47eed28** UI/UX redesign: remove all emojis, add OpenAlex panel, fix openalex.py None-safety bug
+- **e748d2c** Add library progress bar with real-time scan stats
+- **4b14757** Expand indexer to support all 12,466 files on Edith Drive
+- **77bf654** Production RAG: Gemini embeddings, hash manifest, contextual headers
+- **e82e6d4** SOTA RAG: HyDE, agentic retrieval, semantic chunking, eval harness
+- **442b488** feat: wire agentic retrieval, chain-of-thought, lit review & research design endpoints
+- **5cb881c** feat: wire session memory + auto-learn pipeline for continuous improvement
+- **c17f10d** refactor: make Winnie v7 (FT) primary brain for ALL query depths
+- **8b6e77b** add comps essay generation scripts and training data
+- **76aa7dc** feat: add Lit Review and Methods frontend panels
+- **2e710b8** feat: implement all 140 professional UI improvements across 14 panels
+- **3843141** fix: correct model chain — Winnie primary, Gemini fallback
+- **e71013c** feat: architecture improvements — security, pipeline, config, tests
+- **d01fbf8** fix: streaming duplication bug + ChatGPT-style UI overhaul
+- **496c062** style: 20 additional CSS polish improvements
+- **24be751** feat: Implement graph visualization, add evaluation datasets and a training guide, and clean up temporary output files.
+- **4459f5c** feat: expand google sync scope + ui polish (stop btn, inspector)
+- **5702917** feat: Implement the ability to stop AI response generation, refresh UI styling and layout, and add a debug walk script.
+- **7af4eeb** Major UI + retrieval overhaul
+- **c66051a** Security hardening + retrieval tests + GIS exclusion + extractors
+- **3989769** Code health + feature improvements
+- **d227236** Security + features: pre-commit hooks, export chat, conversation templates
+- **eec604a** Architecture + security + features: structured logging, errors, OpenAPI, citations
+- **8689de4** Archive legacy Streamlit + wire templates + Cmd+E export
+- **bab3ca9** Session timeout + final polish
+- **4cae25a** Package, Docker, batch questions, file upload, module map
+- **adf9f4d** CH1: Extract notes + OpenAlex routes from main.py
+- **8b3a02e** CH2 + F7: Extractors package + text highlighting
+- **bf5a206** 40/40: Chat branching (F9) + key rotation script (S2)
+- **34cda24** Fix flaky test + rewrite USER_MANUAL for Electron era
+- **aaab76e** Retrieval upgrades: query decomposition + HyDE + indexer crash fix
+- **6a044f5** Professor-level reasoning: PROFESSOR_THINKING framework + prompts v3.0
+- **4104898** Complexity routing + cross-paper synthesis
+- **a3cac1f** Clean recall: database files → metadata stubs, fix CSV report
+- **c6b72b1** Security hardening sprint: cost tracking, audit log, safe delete, secret scanning
+- **740ae43** Batch 1: 10 professor-grade improvements
+- **9497097** Batch 2: Scholarly knowledge repositories + external connectors
+- **a9be76c** Batch 3: Wire repositories into retrieval + Semantic Scholar + CrossRef
+- **b787cda** Batch 4: Discovery mode + LaTeX export + Professor gold set
+- **5e05c4d** Batch 5: Feedback training + Quality scorers
+- **46c0c00** Batch 6: Retrieval enhancements + remaining improvements
+- **7206a05** Batch 7: Full pipeline wiring + UI upgrades
+- **8bc484b** Batch 8: Knowledge graph + Research workflows + Security + Training/DevOps
+- **e0a8283** Batch 9: Desktop features + UI expansion to 19 modes
+- **a58ea6a** Batch 10: Prism-inspired UI redesign — clinical minimalism
+- **adf0bec** Batch 11: Monochrome split-pane IDE rebuild
+- **89a4368** Cohesion pass: wire tabs, canvas context, KG/Diary data, simplify modes
+- **ee99f45** Launch fixes: renderer path, static file serving, auth exemption for UI
+- **3d9bc15** Fix _kgLoaded ReferenceError: hoist let declarations above tab switching code
+- **9abcd32** Feature batch: chat shim, light mode, source library, KG citations, image upload
+- **1958fcc** Fix: KG stats endpoint, library sources endpoint, light mode, JS initialization
+- **77b4e5a** 70 improvements across all 7 features
+- **a072af7** Wire all 70 improvements into existing code paths
+- **d3b5632** Fix all 7 critical integration issues from UI audit
+- **70f0aee** Fix saveSettings null crash + guard modalBackdrop
+- **0f69389** Wire 6 high-value endpoints + prune 5 dead endpoints
+- **547529e** Fix all 8 audit issues + ChromaDB path for indexed files
+- **a1c0354** Auto-detect ChromaDB collection name
+- **8a6fa7e** Fix /api/library/sources: read 'path' not 'source' from metadata
+- **4538cb4** Source Library: published papers only + clean card rendering
+- **f022bbb** Launch readiness: cache warmup + security gates
+- **3ffefeb** Strict paper filter: exclude worksheets, syllabi, labs, assignments
+- **3161eb1** Keep numeric filenames, show real titles from metadata
+- **6f1dc8f** Fix 0-result bug: don't cache empty scans + fix lab pattern
+- **7b7e064** Exclude lecture slides, datasets, and course material dirs
+- **a088a5f** Simplify paper filter to 3 reliable rules
+- **0e4d164** Final corrections: null guard, theme init, CSS dedup
+- **76caad6** Fix all 14 fragilities + 7 recommendations
+- **a16d5da** §4.0: Full system overhaul — security hardening, KaTeX, pipeline improvements
+- **afcda8c** Deploy React build to app/renderer — all v4.0 features now served
+- **ae948d8** Fix all broken module imports + remove dead code — zero startup warnings
+- **98d342e** Fix 4 critical bugs: model selector, export crashes, Settings panel
+- **f54bdd4** Fix critical library crash: _library_cache name collision + page/per_page params
+- **24237e5** Prism neutral aesthetic: strip all color accents to monochrome zinc
+- **b364462** Prism neutral aesthetic: Phase 1+2 complete
+- **3526b79** Prism light mode + answer-controls fix
+- **14beb0a** Academic Industrial UI overhaul
+- **db4ca3a** Professional QoL layers: Thread Management, Logic-Trace, Connection Pulse
+- **1224a06** Cross-tab integrations: Atlas Ask Edith, Lit Review Ask Edith, final gap sweep
+- **00085ca** Fix Doctor tab crash: null-safe guards on .toUpperCase() calls
+- **e922041** Peanut Brain OS v2: All 5 phases
+- **645595b** arch: wire all pipelines, fix missing endpoints, clean dead code
+- **fc4c585** docs: complete system architecture — every layer, module, endpoint, and pipeline mapped
+- **50e6b3b** fix: implement bulk-tag ChromaDB write, add /status proxy, embed arch diagram
+- **2b53247** feat: restore and wire all 13 archived modules — 14 new endpoints (106 total)
+- **244ea20** docs: update ARCHITECTURE.md — 41 modules, 106 endpoints, full system map
+- **7f2b723** feat: wire 10 new backend endpoints into frontend panels
+- **d8760c5** docs: definitive ARCHITECTURE.md — full frontend↔backend wiring map
+- **d697383** fix: security hardening — XSS, open redirect, file handle leak
+- **3861337** chore: launch readiness — branding, logging, code splitting, meta tags
+- **bc20fec** feat: redesign Chat + Welcome pages — three-column canvas layout
+- **5a1b838** fix: remove all emojis, use real data, default to dashboard
+- **8e4b06d** fix: remove all remaining emojis from entire frontend
+- **8a93a85** feat: redesign Library panel to research vault layout
+- **d97041e** fix: remove last emoji from library empty state
+- **8827a7a** feat: polish Welcome Dashboard to match mockup
+- **f423aa4** feat: redesign Datasets panel to match mockup
+- **eaffb58** feat: redesign Chat panel to match mockup
+- **770b4ad** fix: make Chat tab render full-width like Home
+- **e8881a9** feat: add Paper Detail view to Library panel
+- **d357347** feat: redesign Notes panel as Synthesis Canvas
+- **b7cf4cb** feat: redesign Atlas tab as Peanut Atlas knowledge graph
+- **5d1bc12** feat: redesign Discover tab as AcademicDiscover
+- **e37e32b** feat: redesign Map tab as Global Research Map
+- **0cb8371** feat: redesign Doctor tab as EDITH Integrity
+- **d24a181** feat: wire real backend data into all redesigned UI panels
+- **b9c5559** feat(chat): 10 improvements - Logic-Trace SSE, index stats, export dropdown, lit review, research design, diary, sidebar mini-input, stale source warnings, live Winnie activities
+- **3d68d2f** feat: 100 improvements across all 10 panels - Atlas KG/entity/scholar/bibliography, Map scholar/batch-questions/reading-list, Library freshness/verify/zotero/contradictions, Discover dynamic topics, Datasets health/entities/dedup/reindex/language, Notes dynamic snippets, Runs pipeline launchers, Settings re-index/DPA/training-costs/security
+- **0af0752** feat: complete all 100 panel improvements (round 2) - Atlas: CrossRef DOI, citation overlay - Map: ORCID, language detect, region search, CrossRef institution, removed hardcoded disciplines - Library: confidence, CrossRef enrichment, lit review from selection - Discover: Scholar/CrossRef parallel, export BibTeX, relevance scoring, citation preview - Datasets: upload, export metadata, KG cross-ref - Notes: Winnie, diary, confidence, LaTeX/Word export, bibliography, contradictions, freshness, chat import, reading list - Runs: training quality/balance, fine-tune status, DPO prep, training dedup, index health, pause/resume, A/B test - System: removed hardcoded drive R/W + console lines + threat events, lockdown, manifest, corpora, DPA, index health, pause/resume - Settings: alert subscriptions, fine-tune, data root, sample data, quick prompts, index version
+- **3b1d830** polish: replace alert() with toasts, fix silent catches, add offline banner, extend keyboard shortcuts
+- **3701a56** docs: definitive ARCHITECTURE.md from full codebase audit
+- **1986188** launch: Google-readiness hardening — security, error handling, accessibility
+- **8bda2a0** launch: tests, body limits, error format, TypeScript hardening
+- **55803bc** security: deep hardening — error leaks, JWT rotation, auth endpoints
+- **4fa3d0a** wire: connect all 11 unwired backend endpoints to frontend
+- **14f3c26** wire: auth/revoke on window close + cleanup
+- **5b69647** polish: seamless UX — fetch wrapper, skeleton loading, toast migration
+- **bc63133** type: eliminate all TypeScript any types + install global fetch interceptor
+- **4265b45** feat: API versioning + expanded tests + ARCHITECTURE.md update
+- **9522d89** arch: 12 architecture improvements — route splitting, consolidation, infrastructure
+- **982061b** launch: 6 launch readiness items — CI/CD, monitoring, a11y, LICENSE, .env
+- **fe25548** security: fix 3 vulnerabilities found in audit
+- **79e6d05** fix: 2 critical startup bugs — router registration order + missing threading import
+- **36c728c** docs: comprehensive architecture map — all subsystems verified
+- **13edea6** refactor: README rewrite + Zustand store split into 4 domain slices
+- **e98f652** refactor: CSS split into 10 files + component sub-extraction
+- **1886363** docs: handler dependency map for incremental extraction
+- **e32c274** fix: orphaned /api/threads endpoint — WelcomePage now reads from localStorage
+- **5d30544** docs: enhanced ARCHITECTURE.md — Winnie identity, 15 routers, cross-reference audit
+- **10982f9** security: sanitize error responses + harden Dockerfile for production
+- **d38abde** ui: switch default theme to light + fix hardcoded dark backgrounds
+- **51601bc** ui: comprehensive light-mode CSS polish for all panels
+- **76d77a3** fix: wire broken startup imports (rbac + EndpointRateLimit)
+- **40be258** feat: Generative Research Cockpit + Antigravity Engine + seamless integration
+- **8f37d18** Citadel upgrade: Hybrid Engine, M2 scaling, dead code cleanup
+- **fac347f** Citadel Nervous System: 10-point boot, storage sovereignty, hardware scaling
+- **bc43828** Fix remaining import mismatches and path references
+- **596986d** Fix chat pipeline: messages → req.messages NameError
+- **9c7e617** Fix 3 critical bugs: auth bypass, chat pipeline Pydantic access
+- **a4a0585** Security: fix path traversal in file upload endpoint
+- **3961c4c** Thread-safety: apply _library_lock to cache writes
+- **22e9c60** Citadel Ignition: seal data leaks + sovereign path routing
+- **40c128e** Citadel Ignition: orcid/search + ignition.sh + leak fixes
+- **631477d** Performance polish: WAL guard + auth exempt + ignition.sh v2
+- **14b89ad** Launch-ready: 73 modules, 196 routes, full frontend wiring
+- **63f70cd** Deep-Architecture Phase: Forensics Lab, Pedagogical Mirror, Batches 3-5 (CE-28 through CE-53)
+- **a6aa540** Force Multipliers: dream engine, shadow drafter, notion bridge, ignition script
+- **d95f3cc** Agentic Graph-RAG: graph vector engine, dream engine, shadow drafter, notion bridge, ignition
+- **e47f264** Citadel Neural Net: living brain, connectome, neural health HUD
+- **693fb7a** Sovereign Brain: connectome master orchestrator binding all modules
+- **8d6e9df** Socratic Navigator: adversarial pedagogy, methodology sandboxes, Committee of Sages
+- **7013ab4** Citadel Bridge: single pane of glass, focus variable, cockpit CLI, metabolic pipeline
+- **2b184c2** Metabolic Monitor: self-healing, ghost variables, paradigm toggle, vitals
+- **12dd540** Wire 25 Brain endpoints into main.py: Bridge, Monitor, Socratic, Connectome, HUD, Master
+- **b80d49f** chore: final system audit — 184 CSS defs, 114 ActionButton spinners, typed state, bare except fixes
+- **0db0c06** fix: strip 418 emojis, wire 19 unused exports, fix empty catch + useState<any>
+- **491084a** Split-Brain: vault_config, root cleanup, views→panels, data paths wired, drive layout deployed
+- **bd8b589** §AUDIT: Full codebase audit + 15 fixes
+- **eae6577** §AUDIT: Update report — all findings marked as resolved
+- **9fac321** §WIRE: Connect 12 unwired modules to frontend
+- **dbcb597** §WIRE: Add 11 missing backend handlers — zero frontend 404s
+- **344b93d** Cleanup: gitignore boot_history, delete _legacy/, remove 21 unused imports
+- **61df100** docs: Complete architecture documentation with full system map
+- **fd214f5** Cleanup: untrack runtime files, delete stale dirs, clean Google Drive
+- **ab461a6** Fix 12 class/function name mismatches in lazy-load imports
+- **f336e59** feat: Add Morning Brief -- Winnie's overnight findings on WelcomePage
+- **85167a8** Launch readiness: smoke tests, .env.example, README, training/eval exclusion
+- **622dc70** Google launch hardening: trace IDs, Bolt journal, session lock, troubleshooting
+- **cc825ab** Codebase improvements: lifespan, CLI, no-index guard, pyproject cleanup
+- **7018512** App Store readiness: drive init, model registry, sandbox entitlements
+- **3fd58a4** Core hardening: atomic welds, Ghost lockout, Drive I/O, path cleanup
+- **ff6738c** Haptic feedback + LoRA local training pipeline
+- **cf3ec08** Fix: JSX syntax, haptic wiring, Dream Engine MIN_RAM_GB
+- **e603e62** Security: path validation, LoRA data race, feedback DB schema fix
+- **b98e10c** Deep audit: ⌘+E StateWelder, atomic locks, heartbeat thread, weld routes
+- **7be9bf7** Critical: 10 bugs fixed — atomic writes, path traversal, file leaks, race conditions
+- **398d4f5** Fix os.popen shell injection: use subprocess.run in causal_raytracing + spatial_audio
+- **e407b06** Fix CausalRaytracer import typo: CausalRaytracer -> CausalRayTracer
+- **4efeb7f** 10 post-audit improvements: shared atomic_write, DB safety, preflight, autolearn rotation
+- **2cfe79d** Expand supported formats from 6 to 30+, add RETRIEVAL_ONLY_EXTS
+- **28b8f61** Raise max-docs from 500 to 50000 — index entire library
+- **9ebb112** Wire /api/index/run to call BOTH pipelines + expand chroma_index.py formats
+- **7de612a** feat: 3-tier intelligent model routing strategy
+- **8034922** feat: wire sharpening loop — live training capture + overnight automation
+- **c8b1d21** feat: model sharpening loop, audit workflow, security hardening, and UI updates
+- **e46c5f7** fix: update all gemini-2.0-flash defaults to gemini-2.5-flash
+- **fe00228** Beta polish + Bolt drive architecture alignment
+- **56f3b4e** Sovereign hardening: Mount Watcher, Biometric Vault, EHBM ops guide
+- **e9488cd** docs: comprehensive WHAT_EDITH_CAN_DO.md — every panel, capability, and system explained
+- **7e72c71** docs: add Arctic Crystal, Vibe Coder, Resilience Overlay, ZKP, M4 hardware, Soul Gauge to capabilities guide
+- **49690f2** Capability trial: 166/166 passed — 100% across all 14 phases
+- **9ab0e2d** docs: PRIVACY_AND_DATA_FLOW.md — complete guide to what data goes where
+- **8d0a7d9** fix: point .env + config.py to Bolt, update architecture with complete directory tree
+- **36d43f1** tests: full wiring trial — 352/352 passed (100%)
+- **f5541df** fix: 4 bugs found during live trial
+- **708a286** feat: wire scholarly repos into indexing pipeline + Atlas filtering
+- **545a366** docs: DATA_INGESTION_PIPELINE.md — how new docs flow through every tool
+- **0fb11c1** feat: 8 system improvements — auto-index, search, playback, enrichment
+- **da3db18** feat: Mission Templates, Inter-Panel Drag, Method Decoder
+- **5bd29f9** feat: Universal mission system — 28 templates across all research dimensions
+- **ad9378b** feat: Welcome Page upgrades + Smart Suggestions + Research Pulse
+- **652cae5** feat: AI auto-classification pipeline for paper indexing
+- **520e370** feat: Library wiring — missions, AI suggestions, drag, decode, re-tag
+- **3d2d342** feat: Session Save/Resume, Annotations, Research Timeline
+- **76820fb** fix: 5 pipeline gaps — vault copy, cache invalidation, real re-classify, activity logging
+- **f2b6231** feat: 35+ improvements — batch 1-3
+- **028222d** feat: batch 4 — mission favorites, custom missions, recent searches
+- **1a4eace** feat: wire Jarvis, Oracle, and Socratic routes — 25 endpoints online
+- **b605d57** feat: Google Earth integration — 5 endpoints + MapPanel wiring
+- **80062ee** feat: register 9 extracted-but-dead route files — 101 endpoints online
+- **df939ea** docs: update MODULE_WIRING_MAP.md — 36 route files, 510+ endpoints, all wired
+- **5e6727d** fix: eliminate all dead/orphaned/broken code
+- **6414810** docs: complete rewrite of MODULE_WIRING_MAP.md — 14 sections, every file accounted for
+- **93e7d7c** cleanup: remove 3 dead files + 5 unused store feature blocks
+- **4a5cd6b** docs: add PAPER_LIFECYCLE.md — complete trace through all 25 subsystems
+- **1ec8290** refactor: extract 37 inline routes + rewrite 8 proxy files
+- **eca3db7** fix: 2 runtime bugs found during vulnerability audit
+- **1694998** docs: add PANEL_DATA_LIFECYCLE.md — full data flow for all 30 panels
+- **3f06379** fix: 10 improvements — dead routes, cache locking, rate limiting, LaTeX injection
+- **da29235** docs: add FLYWHEEL_VERIFICATION.md — 19/22 capabilities verified
+- **b7e56f7** feat: build 3 Flywheel gaps — comparison, overlay, mission alignment
+- **e753baa** feat: 10 Flywheel enhancements — research pipeline completeness
+- **5a685ba** feat: 8 advanced Flywheel capabilities — research workflow intelligence
+- **8c93e48** fix: 7 bugs/vulnerabilities from full audit
+- **7dce1a5** feat: Wire 6 auto-triggers into existing Event Bus for autonomous operation
+- **0684a65** feat: Surface intelligence to user — 7 UI/backend improvements
+- **a5c3f24** docs: Complete architecture audit — every line accounted (172K lines, 435 files)
+- **91fb55b** fix: Audit findings — broken import, PRAGMA hardening, SQL injection prevention
+- **3f94bdd** docs: Full bug, vulnerability, and wiring audit report
+- **c6c02d6** style: Remove emojis from audit report per user preference
+- **b2c2e98** feat: Launch readiness improvements and course builder module
+- **76675d0** feat: add live panel trial updates, worker infrastructure, and panel guide
+- **96867c7** chore: remove dead code, orphaned files, and fix syntax error
+- **857635a** refactor: break up main.py monolith and consolidate modules
+- **53d3bad** fix: repair 28 broken imports and stale references post-refactor
+- **0d1dc07** docs: update ARCHITECTURE.md with post-refactor stats
+- **074b3bc** feat: CRUD operations — library remove, course CRUD, persona CRUD, mission templates, oracle watchlist, causal graph editing, training data review
+- **e2241b9** chore: remove edith_index_manifest.json from tracking, add to .gitignore
+- **11e6689** docs: fix README stats (22 panels, 354+ routes, MIT license) + update FLYWHEEL_VERIFICATION to 22/22

@@ -1,0 +1,578 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Explanatory Intent Modes — CSS Architecture
+   3 adaptive layouts: Research · Analysis · Synthesis
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Mode Switcher Bar ─────────────────────────────────────────── */
+.mode-switcher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: var(--bg-secondary, #F8FAFC);
+    border-bottom: 1px solid var(--border-primary, #2a2a3e);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.mode-switcher__modes {
+    display: flex;
+    gap: 4px;
+}
+
+.mode-switcher__btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-secondary, #8888aa);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-size: 13px;
+}
+
+.mode-switcher__btn:hover {
+    background: rgba(124, 200, 227, 0.08);
+    border-color: rgba(124, 200, 227, 0.15);
+    color: var(--text-primary, #e5e5f0);
+}
+
+.mode-switcher__btn--active {
+    background: linear-gradient(135deg, rgba(124, 200, 227, 0.15), rgba(124, 200, 227, 0.05));
+    border-color: rgba(124, 200, 227, 0.3);
+    color: var(--text-primary, #e5e5f0);
+    box-shadow: 0 0 15px rgba(124, 200, 227, 0.1);
+}
+
+.mode-switcher__icon {
+    font-size: 18px;
+}
+
+.mode-switcher__text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.mode-switcher__label {
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.2;
+}
+
+.mode-switcher__desc {
+    font-size: 10px;
+    opacity: 0.6;
+    line-height: 1.3;
+}
+
+.mode-switcher__chips {
+    display: flex;
+    gap: 4px;
+    margin-left: 12px;
+    flex: 1;
+    flex-wrap: wrap;
+}
+
+.mode-switcher__chip {
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-tertiary, #666);
+    transition: all 0.2s;
+}
+
+.mode-switcher__chip--active {
+    background: rgba(124, 200, 227, 0.15);
+    color: var(--accent, #7ec8e3);
+}
+
+.mode-switcher__right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.mode-switcher__hw {
+    font-size: 10px;
+    color: var(--text-tertiary, #666);
+}
+
+.mode-switcher__classic {
+    padding: 4px 10px;
+    border: 1px solid var(--border-primary, #2a2a3e);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary, #8888aa);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.mode-switcher__classic:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary, #e5e5f0);
+}
+
+/* ── Mode Containers ───────────────────────────────────────────── */
+.mode-container {
+    display: grid;
+    height: calc(100vh - 100px);
+    overflow: hidden;
+    transition: grid-template-columns 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* DESKTOP layouts */
+.mode--desktop.mode--research {
+    grid-template-columns: 30% 50% 20%;
+}
+
+.mode--desktop.mode--analysis {
+    grid-template-columns: 40% 40% 20%;
+}
+
+.mode--desktop.mode--synthesis {
+    grid-template-columns: 60% 40%;
+    grid-template-rows: 1fr auto;
+}
+
+/* LAPTOP layouts */
+.mode--laptop {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+}
+
+/* ── Panes ─────────────────────────────────────────────────────── */
+.mode__pane {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-right: 1px solid var(--border-primary, #2a2a3e);
+    position: relative;
+}
+
+.mode__pane:last-child {
+    border-right: none;
+}
+
+.mode__pane>div:last-child {
+    flex: 1;
+    overflow: auto;
+}
+
+.mode__pane--wide {
+    grid-column: 1;
+}
+
+.mode__pane--chat {
+    grid-column: 2;
+}
+
+.mode__pane--right-narrow {
+    max-width: 280px;
+}
+
+/* Pane headers */
+.mode__pane-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border-primary, #2a2a3e);
+    background: rgba(0, 0, 0, 0.2);
+    min-height: 36px;
+}
+
+.mode__pane-icon {
+    font-size: 14px;
+}
+
+.mode__pane-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary, #e5e5f0);
+    letter-spacing: 0.02em;
+}
+
+.mode__pane-tabs {
+    display: flex;
+    gap: 2px;
+    margin-left: auto;
+}
+
+/* ── Tabs (shared between desktop pane tabs + laptop nav) ──── */
+.mode__tab {
+    padding: 3px 10px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-tertiary, #666);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.mode__tab:hover {
+    background: rgba(124, 200, 227, 0.08);
+    color: var(--text-secondary, #aaa);
+}
+
+.mode__tab--active {
+    background: rgba(124, 200, 227, 0.12);
+    color: var(--accent, #7ec8e3);
+}
+
+.mode__laptop-tabs {
+    display: flex;
+    gap: 2px;
+    padding: 4px 8px;
+    background: rgba(0, 0, 0, 0.15);
+    border-bottom: 1px solid var(--border-primary, #2a2a3e);
+    overflow-x: auto;
+}
+
+.mode__laptop-tabs .mode__tab {
+    white-space: nowrap;
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.mode__laptop-content {
+    flex: 1;
+    overflow: auto;
+}
+
+.mode__unified-search {
+    padding: 0;
+}
+
+/* ── Atlas Minimap (laptop hover trigger) ──────────────────── */
+.mode__minimap {
+    position: fixed;
+    bottom: 60px;
+    right: 16px;
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    background: rgba(26, 26, 46, 0.9);
+    border: 1px solid rgba(124, 200, 227, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 30;
+    transition: all 0.3s;
+    backdrop-filter: blur(8px);
+}
+
+.mode__minimap:hover {
+    width: 200px;
+    height: 150px;
+    border-color: rgba(124, 200, 227, 0.5);
+    box-shadow: 0 8px 32px rgba(124, 200, 227, 0.15);
+}
+
+.mode__minimap-label {
+    font-size: 11px;
+    color: var(--text-secondary, #aaa);
+}
+
+/* ── HUD Status Ring (laptop collapsed HUD) ────────────────── */
+.mode__hud-ring {
+    position: fixed;
+    bottom: 60px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(26, 26, 46, 0.9);
+    border: 2px solid rgba(124, 200, 227, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 30;
+    transition: all 0.3s;
+}
+
+.mode__hud-ring:hover {
+    border-color: var(--accent, #7ec8e3);
+    box-shadow: 0 0 20px rgba(124, 200, 227, 0.3);
+}
+
+.mode__hud-ring-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent, #7ec8e3);
+    animation: hud-ring-pulse 2s ease-in-out infinite;
+}
+
+@keyframes hud-ring-pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* ── Causal Ray Beam ───────────────────────────────────────── */
+.causal-ray {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.mode--analysis:hover .causal-ray {
+    opacity: 0.15;
+    background: linear-gradient(90deg,
+            transparent 20%,
+            rgba(124, 200, 227, 0.3) 45%,
+            rgba(124, 200, 227, 0.6) 50%,
+            rgba(124, 200, 227, 0.3) 55%,
+            transparent 80%);
+}
+
+/* ── Socratic Pulse Border ─────────────────────────────────── */
+.socratic-border {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    transition: border-color 1s ease;
+}
+
+.socratic-border--flow {
+    border-color: rgba(124, 200, 227, 0.3);
+    animation: socratic-flow 3s ease-in-out infinite;
+}
+
+.socratic-border--contradiction {
+    border-color: rgba(245, 158, 11, 0.4);
+    animation: socratic-warn 1.5s ease-in-out infinite;
+}
+
+@keyframes socratic-flow {
+
+    0%,
+    100% {
+        border-color: rgba(124, 200, 227, 0.15);
+    }
+
+    50% {
+        border-color: rgba(124, 200, 227, 0.4);
+    }
+}
+
+@keyframes socratic-warn {
+
+    0%,
+    100% {
+        border-color: rgba(245, 158, 11, 0.2);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: rgba(245, 158, 11, 0.5);
+        box-shadow: inset 0 0 30px rgba(245, 158, 11, 0.05);
+    }
+}
+
+/* ── Socratic Strip (desktop synthesis) ────────────────────── */
+.mode__socratic-strip {
+    grid-column: 1 / -1;
+    max-height: 180px;
+    overflow: auto;
+    border-top: 1px solid var(--border-primary, #2a2a3e);
+}
+
+/* ── Soul Gauge (permanent bottom bar) ─────────────────────── */
+.soul-gauge {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 80;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.soul-gauge__bar {
+    height: 3px;
+    position: relative;
+    overflow: hidden;
+    animation: soul-breathe 2s ease-in-out infinite;
+}
+
+.soul-gauge--expanded .soul-gauge__bar {
+    height: 4px;
+}
+
+.soul-gauge__fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    transition: width 1s ease;
+}
+
+@keyframes soul-breathe {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.soul-gauge__mini {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 12px 4px;
+    background: var(--bg-secondary, #F8FAFC);
+    border-top: 1px solid var(--border-primary, #2a2a3e);
+}
+
+.soul-gauge__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    animation: soul-breathe 2s ease-in-out infinite;
+}
+
+.soul-gauge__label {
+    font-size: 10px;
+    color: var(--text-tertiary, #666);
+}
+
+.soul-gauge--expanded .soul-gauge__detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 16px;
+    padding: 8px 16px 12px;
+    background: var(--bg-secondary, #F8FAFC);
+    border-top: 1px solid var(--border-primary, #2a2a3e);
+}
+
+.soul-gauge__row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-secondary, #aaa);
+}
+
+.soul-gauge__row strong {
+    color: var(--text-primary, #e5e5f0);
+}
+
+/* ── Responsive overrides ──────────────────────────────────── */
+@media (max-width: 1024px) {
+    .mode-switcher__desc {
+        display: none;
+    }
+
+    .mode-switcher__chips {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .mode-switcher {
+        padding: 4px 8px;
+    }
+
+    .mode-switcher__btn {
+        padding: 6px 10px;
+    }
+
+    .mode-switcher__text {
+        display: none;
+    }
+
+    .mode-container {
+        height: calc(100vh - 80px);
+    }
+}
+
+/* ── Mode transition animations ────────────────────────────── */
+.mode-container>* {
+    animation: mode-pane-enter 0.35s ease-out;
+}
+
+@keyframes mode-pane-enter {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Ghost nodes (Research mode semantic bridge) ─────────── */
+.ghost-node {
+    opacity: 0.35;
+    filter: blur(0.5px);
+    transition: opacity 0.3s, filter 0.3s;
+}
+
+.ghost-node:hover {
+    opacity: 0.9;
+    filter: blur(0);
+}
+
+/* ── Estimator Cards (Analysis mode glass cards) ─────────── */
+.estimator-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(124, 200, 227, 0.1);
+    border-radius: 12px;
+    padding: 16px;
+    backdrop-filter: blur(12px);
+    transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.estimator-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(124, 200, 227, 0.1);
+    border-color: rgba(124, 200, 227, 0.2);
+}
+
+/* ── Ghost Draft (Synthesis mode suggested text) ─────────── */
+.ghost-draft {
+    opacity: 0.25;
+    color: var(--text-tertiary, #666);
+    font-style: italic;
+    transition: opacity 0.3s;
+    user-select: none;
+}
+
+.ghost-draft:hover {
+    opacity: 0.6;
+    cursor: pointer;
+}

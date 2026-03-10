@@ -1,0 +1,125 @@
+/* ═══════════════════════════════════════
+   Neural HUD — Dark Mode Theme
+   ═══════════════════════════════════════
+   Activated via .neural-hud--dark class
+   Deep navy/black scheme for demo/night use
+   ═══════════════════════════════════════ */
+
+.neural-hud--dark {
+    --hud-bg: #0a0a1a;
+    --hud-card-bg: rgba(15, 15, 40, 0.95);
+    --hud-card-border: rgba(126, 200, 227, 0.15);
+    --hud-text: #c8d4e0;
+    --hud-text-muted: rgba(200, 212, 224, 0.5);
+    --hud-accent: #7ec8e3;
+    --hud-glow: rgba(126, 200, 227, 0.2);
+
+    background: var(--hud-bg) !important;
+    color: var(--hud-text) !important;
+}
+
+.neural-hud--dark .neural-hud__header {
+    border-bottom-color: var(--hud-card-border);
+}
+
+.neural-hud--dark .neural-hud__title {
+    color: var(--hud-accent);
+}
+
+.neural-hud--dark .neural-hud__timestamp {
+    color: var(--hud-text-muted);
+}
+
+.neural-hud--dark .neural-hud__card {
+    background: var(--hud-card-bg);
+    border-color: var(--hud-card-border);
+    box-shadow: 0 0 20px var(--hud-glow), inset 0 0 30px rgba(0, 0, 0, 0.3);
+}
+
+.neural-hud--dark .neural-hud__card-title {
+    color: var(--hud-accent);
+}
+
+.neural-hud--dark .neural-hud__metric-label {
+    color: var(--hud-text-muted);
+}
+
+.neural-hud--dark .neural-hud__metric-value {
+    color: var(--hud-text);
+}
+
+.neural-hud--dark .lobe-action {
+    background: rgba(126, 200, 227, 0.1);
+    border-color: rgba(126, 200, 227, 0.25);
+    color: var(--hud-accent);
+}
+
+.neural-hud--dark .lobe-action:hover {
+    background: rgba(126, 200, 227, 0.2);
+    box-shadow: 0 0 8px var(--hud-glow);
+}
+
+/* Alert banner */
+.neural-hud__alerts {
+    padding: 6px 12px;
+    background: rgba(205, 92, 92, 0.1);
+    border: 1px solid rgba(205, 92, 92, 0.2);
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.neural-hud__alert {
+    font-size: 11px;
+    color: #cd5c5c;
+    padding: 2px 0;
+}
+
+.neural-hud--dark .neural-hud__alerts {
+    background: rgba(205, 92, 92, 0.15);
+    border-color: rgba(205, 92, 92, 0.3);
+}
+
+.neural-hud--dark .neural-hud__alert {
+    color: #e8a0a0;
+}
+
+/* Paradigm chips dark */
+.neural-hud--dark .neural-hud__paradigm-chip {
+    background: rgba(126, 200, 227, 0.08);
+    border-color: rgba(126, 200, 227, 0.15);
+    color: var(--hud-text-muted);
+}
+
+.neural-hud--dark .neural-hud__paradigm-chip--active {
+    background: rgba(126, 200, 227, 0.2);
+    border-color: rgba(126, 200, 227, 0.4);
+    color: var(--hud-accent);
+    box-shadow: 0 0 8px var(--hud-glow);
+}
+
+/* SVG ring strokes in dark mode */
+.neural-hud--dark .neural-hud__ring-bg {
+    stroke: rgba(126, 200, 227, 0.08);
+}
+
+/* Ghost variable cards dark */
+.neural-hud--dark .neural-hud__ghost {
+    background: rgba(212, 165, 116, 0.08);
+    border-color: rgba(212, 165, 116, 0.15);
+}
+
+/* Pulse bars glow in dark mode */
+.neural-hud--dark .neural-hud__pulse-bar {
+    box-shadow: 0 0 4px var(--hud-glow);
+}
+
+/* Synapse bars dark */
+.neural-hud--dark .synapse-bar__fill {
+    box-shadow: 0 0 6px var(--hud-glow);
+}
+
+/* Metabolic stream dark */
+.neural-hud--dark .neural-hud__metabolic {
+    background: var(--hud-card-bg);
+    border-color: var(--hud-card-border);
+}

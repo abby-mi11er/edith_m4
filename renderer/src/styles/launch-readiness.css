@@ -1,0 +1,408 @@
+/* ═══════════════════════════════════════
+   Skeleton Loading States
+   ═══════════════════════════════════════
+   Animated placeholder cards shown while
+   panels are loading data from the backend.
+   Google Material Design compliant.
+   ═══════════════════════════════════════ */
+
+/* ── Base shimmer animation ──────────── */
+@keyframes skeleton-shimmer {
+    0% {
+        background-position: -400px 0;
+    }
+
+    100% {
+        background-position: 400px 0;
+    }
+}
+
+@keyframes skeleton-pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* ── Skeleton base element ───────────── */
+.skeleton {
+    background: linear-gradient(90deg,
+            rgba(0, 0, 0, 0.04) 25%,
+            rgba(0, 0, 0, 0.08) 37%,
+            rgba(0, 0, 0, 0.04) 63%);
+    background-size: 800px 100%;
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+    border-radius: 8px;
+}
+
+.skeleton--circle {
+    border-radius: 50%;
+}
+
+.skeleton--rounded {
+    border-radius: 12px;
+}
+
+/* ── Skeleton card (full glass card placeholder) ── */
+.skeleton-card {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.skeleton-card__header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.skeleton-card__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.1) 37%, rgba(0, 0, 0, 0.06) 63%);
+    background-size: 800px 100%;
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton-card__title {
+    height: 14px;
+    width: 45%;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.1) 37%, rgba(0, 0, 0, 0.06) 63%);
+    background-size: 800px 100%;
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+    border-radius: 6px;
+}
+
+.skeleton-card__line {
+    height: 10px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.04) 25%, rgba(0, 0, 0, 0.07) 37%, rgba(0, 0, 0, 0.04) 63%);
+    background-size: 800px 100%;
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+    border-radius: 4px;
+}
+
+.skeleton-card__line--short {
+    width: 60%;
+}
+
+.skeleton-card__line--medium {
+    width: 80%;
+}
+
+.skeleton-card__line--full {
+    width: 100%;
+}
+
+.skeleton-card__stat-row {
+    display: flex;
+    gap: 12px;
+}
+
+.skeleton-card__stat {
+    flex: 1;
+    height: 48px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.03) 25%, rgba(0, 0, 0, 0.06) 37%, rgba(0, 0, 0, 0.03) 63%);
+    background-size: 800px 100%;
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+    border-radius: 8px;
+}
+
+.skeleton-card__button-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.skeleton-card__button {
+    height: 28px;
+    width: 64px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.04) 25%, rgba(0, 0, 0, 0.08) 37%, rgba(0, 0, 0, 0.04) 63%);
+    background-size: 800px 100%;
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+    border-radius: 6px;
+}
+
+/* ── Panel skeleton layout ───────────── */
+.skeleton-panel {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 400px;
+}
+
+.skeleton-panel__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.skeleton-panel__title {
+    height: 20px;
+    width: 200px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.1) 37%, rgba(0, 0, 0, 0.06) 63%);
+    background-size: 800px 100%;
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+    border-radius: 8px;
+}
+
+.skeleton-panel__subtitle {
+    height: 12px;
+    width: 300px;
+    margin-top: 6px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.04) 25%, rgba(0, 0, 0, 0.07) 37%, rgba(0, 0, 0, 0.04) 63%);
+    background-size: 800px 100%;
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+    border-radius: 4px;
+}
+
+.skeleton-panel__chip {
+    height: 24px;
+    width: 80px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.04) 25%, rgba(0, 0, 0, 0.07) 37%, rgba(0, 0, 0, 0.04) 63%);
+    background-size: 800px 100%;
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+    border-radius: 20px;
+}
+
+.skeleton-panel__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+@media (max-width: 768px) {
+    .skeleton-panel__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Empty state ─────────────────────── */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    padding: 40px;
+    text-align: center;
+    gap: 16px;
+}
+
+.empty-state__icon {
+    font-size: 48px;
+    opacity: 0.4;
+    animation: skeleton-pulse 3s ease-in-out infinite;
+}
+
+.empty-state__title {
+    font-size: 16px;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.7);
+    margin: 0;
+}
+
+.empty-state__desc {
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.45);
+    max-width: 360px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.empty-state__action {
+    margin-top: 8px;
+    padding: 8px 20px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.empty-state__action:hover {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+/* ── Toast notifications ─────────────── */
+.toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.toast {
+    pointer-events: auto;
+    background: rgba(30, 30, 30, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 380px;
+    animation: toast-in 0.3s ease-out;
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.toast--success {
+    border-left: 3px solid #8fbc8f;
+}
+
+.toast--error {
+    border-left: 3px solid #cd5c5c;
+}
+
+.toast--warning {
+    border-left: 3px solid #d4a574;
+}
+
+.toast--info {
+    border-left: 3px solid #7ec8e3;
+}
+
+.toast__icon {
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.toast__message {
+    flex: 1;
+    line-height: 1.4;
+}
+
+.toast__close {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 2px;
+}
+
+.toast__close:hover {
+    color: #fff;
+}
+
+.toast__retry {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 11px;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.toast__retry:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* ── Focus rings (accessibility) ─────── */
+*:focus-visible {
+    outline: 2px solid rgba(126, 200, 227, 0.7);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.lobe-action:focus-visible,
+button:focus-visible {
+    outline: 2px solid rgba(126, 200, 227, 0.8);
+    outline-offset: 2px;
+}
+
+/* ── Skip-to-content (accessibility) ─── */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 16px;
+    background: var(--bg-primary, #FFFFFF);
+    color: #fff;
+    border-radius: 0 0 8px 8px;
+    font-size: 12px;
+    z-index: 10000;
+    transition: top 0.2s;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* ── Offline indicator ───────────────── */
+.offline-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    background: rgba(205, 92, 92, 0.9);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    z-index: 9998;
+    gap: 6px;
+    animation: toast-in 0.3s ease-out;
+}
+
+/* ── Stale data banner ───────────────── */
+.stale-banner {
+    background: rgba(212, 165, 116, 0.08);
+    border: 1px solid rgba(212, 165, 116, 0.15);
+    border-radius: 8px;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: rgba(0, 0, 0, 0.5);
+}
+
+.stale-banner__refresh {
+    background: none;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 10px;
+    cursor: pointer;
+}

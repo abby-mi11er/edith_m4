@@ -1,0 +1,596 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Forensic Workbench — Molecular Methodology Lab
+   ═══════════════════════════════════════════════════════════════════
+   The visual face of paper_deconstructor.py, method_lab.py,
+   and causal_raytracing.py. Three panels:
+
+   1. Raytracing Viewer — click a claim, neon ray connects to Stata
+   2. Method Sandbox — drag sliders to change coefficients
+   3. Entity Cloud — authors/datasets as glass chips
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Root ──────────────────────────────────────────────────── */
+
+.forensic-workbench {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 14px;
+    padding: 20px;
+    height: 100%;
+    overflow-y: auto;
+    font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+    color: var(--bio-text, #3d3833);
+    background: var(--bio-bg, #faf9f7);
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+
+.forensic-workbench__header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.forensic-workbench__title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.forensic-workbench__title::before {
+    content: '';
+    font-size: 16px;
+}
+
+.forensic-workbench__paper-name {
+    font-size: 11px;
+    color: var(--bio-text-muted, #7a7467);
+    font-weight: 400;
+    max-width: 400px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.forensic-workbench__upload {
+    padding: 5px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(8px);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--bio-text, #3d3833);
+}
+
+.forensic-workbench__upload:hover {
+    background: rgba(126, 200, 227, 0.1);
+    border-color: rgba(126, 200, 227, 0.3);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   § 1. Raytracing Viewer — Citation Beams
+   ═══════════════════════════════════════════════════════════════════ */
+
+.raytracing-viewer {
+    grid-column: 1 / -1;
+    min-height: 280px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(16px);
+    border-radius: 14px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+}
+
+.raytracing-viewer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #7ec8e3, #b8a9c9, #8fbc8f);
+    opacity: 0.5;
+}
+
+.raytracing-viewer__title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+    color: var(--bio-text-muted, #7a7467);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.raytracing-viewer__title::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #7ec8e3;
+    box-shadow: 0 0 6px rgba(126, 200, 227, 0.4);
+}
+
+/* Canvas for SVG ray lines */
+.raytracing-viewer__canvas {
+    width: 100%;
+    height: 200px;
+    position: relative;
+}
+
+.raytracing-viewer__canvas svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* The claim nodes */
+.ray-claim {
+    position: absolute;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(126, 200, 227, 0.2);
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    z-index: 2;
+}
+
+.ray-claim:hover {
+    border-color: #7ec8e3;
+    box-shadow: 0 0 12px rgba(126, 200, 227, 0.2);
+    transform: scale(1.03);
+}
+
+.ray-claim--active {
+    border-color: #7ec8e3;
+    background: rgba(126, 200, 227, 0.08);
+    box-shadow: 0 0 16px rgba(126, 200, 227, 0.15);
+}
+
+/* Ray beam (SVG line) */
+.ray-beam {
+    stroke: #7ec8e3;
+    stroke-width: 1.5;
+    stroke-dasharray: 6 3;
+    stroke-dashoffset: 0;
+    animation: ray-dash 2s linear infinite;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.ray-beam--active {
+    opacity: 1;
+}
+
+.ray-beam--contradiction {
+    stroke: #e8b86d;
+}
+
+/* Target node (Stata output side) */
+.ray-target {
+    position: absolute;
+    right: 16px;
+    padding: 8px 14px;
+    background: rgba(143, 188, 143, 0.08);
+    border: 1px solid rgba(143, 188, 143, 0.2);
+    border-radius: 10px;
+    font-size: 10px;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    color: var(--bio-text, #3d3833);
+    z-index: 2;
+}
+
+@keyframes ray-dash {
+    to {
+        stroke-dashoffset: -18;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   § 2. Method Sandbox — Coefficient Sliders
+   ═══════════════════════════════════════════════════════════════════ */
+
+.method-sandbox {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(16px);
+    border-radius: 14px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+}
+
+.method-sandbox::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #b8a9c9, transparent);
+    opacity: 0.5;
+}
+
+.method-sandbox__title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+    color: var(--bio-text-muted, #7a7467);
+}
+
+.method-sandbox__estimator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.method-sandbox__estimator-badge {
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.method-sandbox__estimator-badge--quasi {
+    background: rgba(184, 169, 201, 0.12);
+    color: #8a7a9e;
+    border: 1px solid rgba(184, 169, 201, 0.2);
+}
+
+.method-sandbox__estimator-badge--linear {
+    background: rgba(126, 200, 227, 0.1);
+    color: #5a8a9e;
+    border: 1px solid rgba(126, 200, 227, 0.2);
+}
+
+.method-sandbox__estimator-badge--nested {
+    background: rgba(143, 188, 143, 0.1);
+    color: #5a8a5e;
+    border: 1px solid rgba(143, 188, 143, 0.2);
+}
+
+/* Coefficient slider row */
+.coeff-slider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.coeff-slider:last-child {
+    border-bottom: none;
+}
+
+.coeff-slider__label {
+    font-size: 10px;
+    font-weight: 600;
+    min-width: 80px;
+    color: var(--bio-text, #3d3833);
+}
+
+.coeff-slider__input {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(0, 0, 0, 0.06);
+    outline: none;
+    transition: background 0.3s ease;
+}
+
+.coeff-slider__input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #b8a9c9;
+    cursor: pointer;
+    box-shadow: 0 0 6px rgba(184, 169, 201, 0.3);
+    transition: all 0.2s ease;
+}
+
+.coeff-slider__input::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 10px rgba(184, 169, 201, 0.5);
+}
+
+.coeff-slider__value {
+    font-size: 11px;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-weight: 600;
+    min-width: 50px;
+    text-align: right;
+}
+
+/* Significance glow on the sandbox background */
+.method-sandbox--sig-high {
+    border-color: rgba(143, 188, 143, 0.3);
+    box-shadow: 0 0 20px rgba(143, 188, 143, 0.06) inset;
+}
+
+.method-sandbox--sig-mid {
+    border-color: rgba(232, 184, 109, 0.3);
+    box-shadow: 0 0 20px rgba(232, 184, 109, 0.06) inset;
+}
+
+.method-sandbox--sig-low {
+    border-color: rgba(212, 160, 160, 0.3);
+    box-shadow: 0 0 20px rgba(212, 160, 160, 0.06) inset;
+}
+
+/* P-value display */
+.method-sandbox__pvalue {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 8px;
+}
+
+.method-sandbox__pvalue-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--bio-text-muted, #7a7467);
+}
+
+.method-sandbox__pvalue-num {
+    font-size: 14px;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-weight: 700;
+}
+
+.method-sandbox__pvalue-num--sig {
+    color: #5a8a5e;
+}
+
+.method-sandbox__pvalue-num--marginal {
+    color: #c0983a;
+}
+
+.method-sandbox__pvalue-num--insig {
+    color: #b07070;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   § 3. Entity Cloud — Author & Dataset Chips
+   ═══════════════════════════════════════════════════════════════════ */
+
+.entity-cloud {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(16px);
+    border-radius: 14px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 16px;
+    position: relative;
+}
+
+.entity-cloud::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #8fbc8f, transparent);
+    opacity: 0.5;
+}
+
+.entity-cloud__title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+    color: var(--bio-text-muted, #7a7467);
+}
+
+.entity-cloud__section {
+    margin-bottom: 12px;
+}
+
+.entity-cloud__section-label {
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--bio-text-faint, #a09888);
+    margin-bottom: 6px;
+}
+
+.entity-cloud__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* Glass chip */
+.entity-chip {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 500;
+    cursor: grab;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.entity-chip:active {
+    cursor: grabbing;
+    transform: scale(0.96);
+}
+
+.entity-chip--author {
+    background: rgba(184, 169, 201, 0.1);
+    border: 1px solid rgba(184, 169, 201, 0.2);
+    color: #6a5a7e;
+}
+
+.entity-chip--author:hover {
+    background: rgba(184, 169, 201, 0.18);
+    box-shadow: 0 2px 8px rgba(184, 169, 201, 0.15);
+}
+
+.entity-chip--author.entity-chip--in-vault {
+    border-color: rgba(143, 188, 143, 0.3);
+    background: rgba(143, 188, 143, 0.08);
+    color: #5a7a5e;
+}
+
+.entity-chip--dataset {
+    background: rgba(126, 200, 227, 0.08);
+    border: 1px solid rgba(126, 200, 227, 0.2);
+    color: #5a7a8e;
+}
+
+.entity-chip--dataset:hover {
+    background: rgba(126, 200, 227, 0.15);
+    box-shadow: 0 2px 8px rgba(126, 200, 227, 0.15);
+}
+
+.entity-chip--dataset.entity-chip--on-bolt {
+    border-color: rgba(143, 188, 143, 0.3);
+    position: relative;
+}
+
+.entity-chip--dataset.entity-chip--on-bolt::after {
+    content: '⚡';
+    margin-left: 4px;
+    font-size: 8px;
+}
+
+.entity-chip--estimator {
+    background: rgba(232, 184, 109, 0.08);
+    border: 1px solid rgba(232, 184, 109, 0.2);
+    color: #8a7040;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 9px;
+    font-weight: 600;
+}
+
+/* ── Assumptions checklist ──────────────────────────────── */
+
+.assumptions-list {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 8px;
+}
+
+.assumptions-list__title {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--bio-text-faint, #a09888);
+    margin-bottom: 6px;
+}
+
+.assumption-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    padding: 3px 0;
+}
+
+.assumption-item__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.assumption-item__dot--met {
+    background: #8fbc8f;
+}
+
+.assumption-item__dot--unmet {
+    background: #d4a0a0;
+}
+
+.assumption-item__dot--unknown {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* ── Empty State ──────────────────────────────────────────── */
+
+.forensic-workbench__empty {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    color: var(--bio-text-faint, #a09888);
+    gap: 12px;
+}
+
+.forensic-workbench__empty-icon {
+    font-size: 40px;
+    opacity: 0.4;
+}
+
+.forensic-workbench__empty-text {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.forensic-workbench__empty-hint {
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+/* ── Animations ──────────────────────────────────────────── */
+
+@keyframes ray-dash {
+    to {
+        stroke-dashoffset: -18;
+    }
+}
+
+@keyframes sandbox-glow {
+
+    0%,
+    100% {
+        box-shadow: none;
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(143, 188, 143, 0.08) inset;
+    }
+}

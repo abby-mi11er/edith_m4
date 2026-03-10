@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'"
+  />
+  <title>Edith Setup</title>
+  <style>
+    :root {
+      --bg: #f4f5f8;
+      --panel: rgba(255, 255, 255, 0.93);
+      --text: #141821;
+      --muted: #5d6473;
+      --border: #d8dce4;
+      --accent: #0a84ff;
+      --danger: #be2c2c;
+      --success: #136e32;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+      letter-spacing: -0.01em;
+      background: radial-gradient(circle at 10% 0%, #ffffff 0%, #f1f3f8 40%, #e8ebf2 100%);
+    }
+
+    .shell {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .panel {
+      width: min(840px, 100%);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      background: var(--panel);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 24px 80px rgba(18, 30, 60, 0.14);
+      padding: 26px 30px 24px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      border: 1px solid #c8ccd6;
+      background: linear-gradient(140deg, #ffffff 0%, #eaedf3 100%);
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      font-weight: 700;
+      color: #1f2430;
+      user-select: none;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 650;
+      line-height: 1.05;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .refresh-btn {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      color: #1c2230;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 13px;
+      cursor: pointer;
+    }
+
+    .steps {
+      margin: 16px 0 18px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .step-pill {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      background: rgba(255, 255, 255, 0.78);
+      min-height: 62px;
+    }
+
+    .step-pill.active {
+      border-color: rgba(10, 132, 255, 0.55);
+      background: rgba(10, 132, 255, 0.12);
+      box-shadow: 0 0 0 1px rgba(10, 132, 255, 0.18) inset;
+    }
+
+    .step-num {
+      display: inline-flex;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      background: #eceff5;
+      color: #31384b;
+      margin-bottom: 6px;
+    }
+
+    .step-pill.active .step-num {
+      background: rgba(10, 132, 255, 0.85);
+      color: #fff;
+    }
+
+    .step-title {
+      font-size: 12px;
+      font-weight: 650;
+      line-height: 1.2;
+      color: #262d3d;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 18px 18px 14px;
+      min-height: 254px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 630;
+    }
+
+    .card p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .field-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #3f4758;
+      font-weight: 640;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 120ms ease, box-shadow 120ms ease;
+      appearance: none;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .input-row input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .inline-btn {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: #1f2839;
+      font-size: 12px;
+      font-weight: 630;
+      padding: 10px 12px;
+      min-width: 64px;
+      cursor: pointer;
+    }
+
+    .inline-btn:hover {
+      background: rgba(10, 132, 255, 0.08);
+      border-color: rgba(10, 132, 255, 0.42);
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    select:focus {
+      border-color: rgba(10, 132, 255, 0.68);
+      box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.15);
+    }
+
+    .toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      color: #293041;
+      font-size: 13px;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .status {
+      margin-top: 14px;
+      min-height: 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .status.error {
+      color: var(--danger);
+    }
+
+    .status.success {
+      color: var(--success);
+    }
+
+    .footer {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.35;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: #fff;
+      color: #1c2331;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 80ms ease;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    button.primary {
+      border-color: rgba(10, 132, 255, 0.8);
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(10, 132, 255, 0.24);
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 860px) {
+      .steps {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .panel {
+        border-radius: 18px;
+        padding: 20px;
+      }
+
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="panel">
+      <div class="header">
+        <div class="brand">
+          <div class="logo">E</div>
+          <div>
+            <h1>Edith Setup</h1>
+            <p class="subtitle">One-time desktop onboarding with secure local storage.</p>
+          </div>
+        </div>
+        <button id="refreshBtn" class="refresh-btn" type="button">Reload</button>
+      </div>
+
+      <div class="steps">
+        <div class="step-pill active" data-step-pill="1">
+          <div class="step-num">1</div>
+          <div class="step-title">API Key</div>
+        </div>
+        <div class="step-pill" data-step-pill="2">
+          <div class="step-num">2</div>
+          <div class="step-title">Password</div>
+        </div>
+        <div class="step-pill" data-step-pill="3">
+          <div class="step-num">3</div>
+          <div class="step-title">Storage Mode</div>
+        </div>
+        <div class="step-pill" data-step-pill="4">
+          <div class="step-num">4</div>
+          <div class="step-title">Library and IDs</div>
+        </div>
+      </div>
+
+      <form id="setup-form" novalidate>
+        <div class="card">
+          <section data-step="1">
+            <h2>Step 1: API Key</h2>
+            <p>Enter your Google API key. Leave blank only if one is already stored.</p>
+            <div class="field-grid">
+              <div class="field full">
+                <label for="apiKey">Google API Key</label>
+                <div class="input-row">
+                  <input id="apiKey" type="password" autocomplete="off" />
+                  <button id="pasteApiKeyBtn" class="inline-btn" type="button">Paste</button>
+                  <button id="toggleApiKeyBtn" class="inline-btn" type="button">Show</button>
+                </div>
+                <div class="hint" id="apiHint"></div>
+              </div>
+            </div>
+          </section>
+
+          <section data-step="2" class="hidden">
+            <h2>Step 2: Password</h2>
+            <p>Password protects the app. Stored securely by the desktop app.</p>
+            <div class="field-grid">
+              <div class="field">
+                <label for="password">Edith Password</label>
+                <input id="password" type="password" autocomplete="new-password" />
+                <div class="hint" id="passwordHint"></div>
+              </div>
+              <div class="field">
+                <label for="passwordConfirm">Confirm Password</label>
+                <input id="passwordConfirm" type="password" autocomplete="new-password" />
+              </div>
+              <div class="field full">
+                <label class="toggle">
+                  <input id="requirePassword" type="checkbox" checked />
+                  Require password to unlock chat
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section data-step="3" class="hidden">
+            <h2>Step 3: Storage Mode</h2>
+            <p>Choose how Edith indexes your library. Local mode is recommended.</p>
+            <div class="field-grid">
+              <div class="field full">
+                <label for="assistantMode">Assistant Mode</label>
+                <select id="assistantMode">
+                  <option value="grounded">Grounded</option>
+                  <option value="general">General</option>
+                </select>
+                <div class="hint" id="assistantHint">
+                  Grounded mode prioritizes file-backed answers with strict citation defaults.
+                </div>
+              </div>
+              <div class="field full">
+                <label for="retrievalBackend">Backend</label>
+                <select id="retrievalBackend">
+                  <option value="chroma">Local Chroma (on-device, recommended)</option>
+                  <option value="google">Google File Search (cloud)</option>
+                </select>
+                <div class="hint" id="backendHint">
+                  Google mode requires vault and storage ids. Chroma mode uses your local index.
+                </div>
+              </div>
+              <div class="field full">
+                <details>
+                  <summary style="cursor:pointer;font-size:12px;color:#3f4758;font-weight:640;">Advanced overrides</summary>
+                  <div class="field-grid" style="margin-top:10px;">
+                    <div class="field full">
+                      <label for="sourceMode">Source Mode</label>
+                      <select id="sourceMode">
+                        <option value="Files only">Files only</option>
+                        <option value="Files + Web">Files + Web</option>
+                        <option value="Web only">Web only</option>
+                      </select>
+                    </div>
+                    <div class="field full">
+                      <label class="toggle">
+                        <input id="requireCitations" type="checkbox" checked />
+                        Require citations
+                      </label>
+                      <label class="toggle">
+                        <input id="allowWebTools" type="checkbox" />
+                        Allow web tools
+                      </label>
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </section>
+
+          <section data-step="4" class="hidden">
+            <h2>Step 4: Library and IDs</h2>
+            <p>Choose your library folder and, if using Google mode, add cloud store IDs.</p>
+            <div class="field-grid" id="googleFields">
+              <div class="field">
+                <label for="vaultId">Edith Vault ID</label>
+                <input id="vaultId" type="text" autocomplete="off" placeholder="fileSearchStores/..." />
+              </div>
+              <div class="field">
+                <label for="storeId">Edith Storage ID</label>
+                <input id="storeId" type="text" autocomplete="off" placeholder="fileSearchStores/..." />
+              </div>
+            </div>
+            <div class="field-grid" style="margin-top: 8px;">
+              <div class="field full">
+                <label for="dataRoot">Data Folder (Optional)</label>
+                <div class="input-row">
+                  <input id="dataRoot" type="text" autocomplete="off" placeholder="/Users/.../EdithData" />
+                  <button id="browseDataRootBtn" class="inline-btn" type="button">Browse</button>
+                </div>
+                <div class="hint" id="dataHint">Used for local indexing and import workflows.</div>
+                <div class="hint" id="dataRootScopeHint"></div>
+              </div>
+              <div class="field full">
+                <label class="toggle">
+                  <input id="cloudIndexOptIn" type="checkbox" />
+                  Allow cloud indexing uploads (Google mode only)
+                </label>
+                <div class="hint">Off by default. When enabled, indexing/upload actions can send file content to your Google File Search store.</div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div id="status" class="status"></div>
+
+        <div class="footer">
+          <div class="meta" id="meta"></div>
+          <div class="actions">
+            <button id="backBtn" type="button" disabled>Back</button>
+            <button id="nextBtn" type="button">Next</button>
+            <button id="saveBtn" class="primary hidden" type="submit">Save and Launch</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./setup.js"></script>
+</body>
+</html>

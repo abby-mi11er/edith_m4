@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  edith-api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./chroma:/app/chroma              # Persist ChromaDB data
+      - ./.env:/app/.env:ro               # Config (read-only)
+      - ${EDITH_DATA_ROOT:-./data}:/data   # Document library
+    environment:
+      - EDITH_CHROMA_DIR=/app/chroma
+      - EDITH_DATA_ROOT=/data
+      - EDITH_LOG_FORMAT=json
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; r = httpx.get('http://localhost:8000/api/status'); assert r.status_code == 200"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

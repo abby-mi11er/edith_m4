@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — E.D.I.T.H.</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --fg: #e6edf3;
+            --link: #58a6ff;
+            --muted: #8b949e;
+            --border: #30363d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin-top: 2.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--link);
+        }
+
+        p,
+        li {
+            color: var(--fg);
+            margin-bottom: 0.75rem;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        a {
+            color: var(--link);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #1f6feb33;
+            color: var(--link);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .updated {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Privacy Policy</h1>
+        <span class="badge">E.D.I.T.H. — AI Research Assistant</span>
+        <p class="updated">Last updated: February 26, 2026</p>
+
+        <h2>Summary</h2>
+        <p>E.D.I.T.H. is a <strong>local-first</strong> research assistant. Your data stays on your machine. We do not
+            collect, store, or sell any personal information.</p>
+
+        <h2>Data Storage</h2>
+        <ul>
+            <li><strong>All research data</strong> (papers, notes, indexes) is stored locally on your computer</li>
+            <li><strong>API keys</strong> are stored in your local <code>.env</code> file and macOS Keychain — never
+                transmitted to us</li>
+            <li><strong>Chat history</strong> is stored locally in your browser's storage</li>
+            <li><strong>ChromaDB index</strong> is stored locally in the <code>chroma_store/</code> directory</li>
+        </ul>
+
+        <h2>External Services</h2>
+        <p>E.D.I.T.H. communicates with the following external APIs <strong>only when you initiate a search or
+                action</strong>:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Data Sent</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>OpenAI / Gemini</td>
+                    <td>Your query text</td>
+                    <td>AI responses</td>
+                </tr>
+                <tr>
+                    <td>Anthropic</td>
+                    <td>Your query text</td>
+                    <td>Second-opinion analysis</td>
+                </tr>
+                <tr>
+                    <td>New York Times</td>
+                    <td>Search terms</td>
+                    <td>Policy journalism search</td>
+                </tr>
+                <tr>
+                    <td>OpenAlex</td>
+                    <td>Search terms</td>
+                    <td>Academic paper discovery</td>
+                </tr>
+                <tr>
+                    <td>Semantic Scholar</td>
+                    <td>Search terms</td>
+                    <td>Citation data</td>
+                </tr>
+                <tr>
+                    <td>CrossRef</td>
+                    <td>DOIs</td>
+                    <td>Metadata resolution</td>
+                </tr>
+                <tr>
+                    <td>MathPix</td>
+                    <td>Equation images</td>
+                    <td>LaTeX OCR</td>
+                </tr>
+                <tr>
+                    <td>Notion</td>
+                    <td>Document content</td>
+                    <td>Workspace export</td>
+                </tr>
+                <tr>
+                    <td>Mendeley</td>
+                    <td>OAuth token</td>
+                    <td>Library sync</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>What We Do NOT Collect</h2>
+        <ul>
+            <li>No analytics or telemetry</li>
+            <li>No crash reports sent externally</li>
+            <li>No usage tracking</li>
+            <li>No personal information</li>
+            <li>No cookies (beyond local session storage)</li>
+        </ul>
+
+        <h2>PII Scrubbing</h2>
+        <p>E.D.I.T.H. includes built-in PII scrubbing that strips names, emails, phone numbers, and SSNs from any text
+            before it is sent to external AI models. This is enabled by default and can be configured in Settings.</p>
+
+        <h2>Data Deletion</h2>
+        <p>To delete all data, simply delete the application and its data directory. No cloud data exists to delete.</p>
+
+        <h2>App Store Compliance</h2>
+        <ul>
+            <li>This application complies with Apple's App Store Guidelines for data privacy</li>
+            <li>No data is shared with third parties for advertising or marketing purposes</li>
+            <li>The application does not use any third-party analytics SDKs</li>
+        </ul>
+
+        <h2>Contact</h2>
+        <p>For privacy questions, contact: <a href="mailto:privacy@edith-research.com">privacy@edith-research.com</a>
+        </p>
+
+        <footer>
+            <p>E.D.I.T.H. is open-source software. <a href="https://github.com/edith-research/edith_safe_chat">View
+                    source on GitHub</a></p>
+        </footer>
+    </div>
+</body>
+
+</html>

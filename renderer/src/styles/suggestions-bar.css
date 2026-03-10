@@ -1,0 +1,97 @@
+/* ── Suggestions Bar ─────────────────────────────────────── */
+
+.suggestions-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: var(--space-2) var(--space-4);
+    background: var(--glass-bg, rgba(255, 255, 255, 0.92));
+    backdrop-filter: var(--glass-blur, blur(16px));
+    -webkit-backdrop-filter: var(--glass-blur, blur(16px));
+    border-top: 1px solid var(--border-primary, #E2E8F0);
+    animation: suggestionsSlideUp 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes suggestionsSlideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.suggestions-bar__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    max-width: 960px;
+    margin: 0 auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.suggestions-bar__inner::-webkit-scrollbar {
+    display: none;
+}
+
+.suggestions-bar__item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border: 1px solid var(--border-primary, #E2E8F0);
+    border-radius: var(--radius-full, 9999px);
+    background: var(--bg-primary, #fff);
+    color: var(--text-secondary, #64748B);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm, 0.8125rem);
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all var(--transition-fast, 120ms);
+    box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.06));
+}
+
+.suggestions-bar__item:hover {
+    background: var(--accent-light, rgba(37, 99, 235, 0.08));
+    border-color: var(--accent, #2563eb);
+    color: var(--accent, #2563eb);
+    box-shadow: var(--shadow-glow, 0 0 0 3px rgba(37, 99, 235, 0.12));
+}
+
+.suggestions-bar__item:active {
+    transform: scale(0.97);
+}
+
+.suggestions-bar__icon {
+    font-size: 14px;
+    line-height: 1;
+}
+
+.suggestions-bar__label {
+    line-height: 1.2;
+}
+
+.suggestions-bar__dismiss {
+    margin-left: auto;
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    color: var(--text-tertiary, #94A3B8);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: var(--radius-sm, 6px);
+    transition: all var(--transition-fast, 120ms);
+}
+
+.suggestions-bar__dismiss:hover {
+    background: var(--bg-hover, #F1F5F9);
+    color: var(--text-secondary, #64748B);
+}

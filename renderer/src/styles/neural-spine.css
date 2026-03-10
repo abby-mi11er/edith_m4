@@ -1,0 +1,419 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Neural Spine — Glassmorphic Vertical NavRail
+   ═══════════════════════════════════════════════════════════════════
+   Replaces the horizontal tab bar with a vertical, translucent
+   glass strip on the far left — the "Sovereign Spine" of the Citadel.
+
+   Features:
+     - Hardware Pulse: Bolt heartbeat indicator
+     - Self-Healing: Glow when auto_maintenance fixes links
+     - Lobe Monitors: Per-group status indicators
+     - Bioluminescent theme integration
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Container: switch from horizontal to vertical ── */
+
+.app-container--spine {
+    flex-direction: row !important;
+}
+
+.app-container--spine .workspace-tabs {
+    flex-direction: column;
+    width: 60px;
+    height: 100vh;
+    border-bottom: none;
+    border-right: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 12px 0;
+    gap: 2px;
+    justify-content: flex-start;
+    align-items: center;
+
+    /* Glassmorphic glass */
+    background: rgba(255, 253, 250, 0.82);
+    backdrop-filter: blur(28px) saturate(1.4);
+    -webkit-backdrop-filter: blur(28px) saturate(1.4);
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    /* No drag region for vertical */
+    -webkit-app-region: no-drag;
+}
+
+/* Grain overlay on spine */
+.app-container--spine .workspace-tabs::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.02;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 128px;
+    z-index: 0;
+}
+
+/* Bioluminescent edge line */
+.app-container--spine .workspace-tabs::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 1.5px;
+    height: 100%;
+    z-index: 1;
+    transition: background 1.2s ease, box-shadow 1.2s ease;
+}
+
+/* Fiber color by state */
+.app-container--spine.spine-state--flow .workspace-tabs::after {
+    background: linear-gradient(180deg, transparent, #7ec8e3, transparent);
+    box-shadow: 0 0 8px rgba(126, 200, 227, 0.15);
+}
+
+.app-container--spine.spine-state--contradiction .workspace-tabs::after {
+    background: linear-gradient(180deg, transparent, #e8b86d, transparent);
+    box-shadow: 0 0 8px rgba(232, 184, 109, 0.15);
+    animation: spine-fiber-pulse 2.5s ease-in-out infinite;
+}
+
+.app-container--spine.spine-state--discovery .workspace-tabs::after {
+    background: linear-gradient(180deg, transparent, #d4a856, transparent);
+    box-shadow: 0 0 8px rgba(212, 168, 86, 0.12);
+    animation: spine-fiber-pulse 3s ease-in-out infinite;
+}
+
+.app-container--spine.spine-state--idle .workspace-tabs::after {
+    background: linear-gradient(180deg, transparent, rgba(143, 188, 143, 0.3), transparent);
+}
+
+/* ── Sections ──────────────────────────────────────────────── */
+
+.app-container--spine .workspace-tabs__main,
+.app-container--spine .workspace-tabs__util {
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: 100%;
+}
+
+.app-container--spine .workspace-tabs__main {
+    flex: 1;
+    padding: 0 4px;
+}
+
+.app-container--spine .workspace-tabs__util {
+    padding: 8px 4px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    margin-top: auto;
+}
+
+/* ── Collapsible Space Groups — Vertical ──────────────────── */
+
+.app-container--spine .workspace-tabs__groups {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    width: 100%;
+    padding: 0 2px;
+    margin-top: 8px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    padding-top: 8px;
+}
+
+.app-container--spine .spine-group {
+    width: 100%;
+}
+
+.app-container--spine .spine-group__header {
+    width: 100%;
+    padding: 6px 4px;
+    justify-content: center;
+    font-size: 7px;
+    letter-spacing: 0.08em;
+    border-radius: 6px;
+    gap: 2px;
+}
+
+.app-container--spine .spine-group__header:hover {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.app-container--spine .spine-group__items {
+    padding-left: 0;
+    align-items: center;
+    gap: 1px;
+}
+
+.app-container--spine .workspace-tab--grouped {
+    width: 44px;
+    height: 36px;
+    padding: 0;
+    font-size: 8px;
+    border-radius: 8px;
+    justify-content: center;
+    text-align: center;
+}
+
+/* ── Tab Button — Vertical ──────────────────────────────── */
+
+.app-container--spine .workspace-tab {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-bottom: none;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    letter-spacing: 0.03em;
+    position: relative;
+    z-index: 1;
+    flex-direction: column;
+    gap: 1px;
+    text-transform: none;
+}
+
+.app-container--spine .workspace-tab::before {
+    content: attr(data-letter);
+    font-size: 16px;
+    font-weight: 600;
+    display: block;
+    line-height: 1;
+}
+
+.app-container--spine .workspace-tab:hover {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.app-container--spine .workspace-tab--active {
+    background: rgba(126, 200, 227, 0.08);
+    color: #5a7d8a;
+    border-bottom-color: transparent;
+}
+
+.app-container--spine .workspace-tab--active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 20px;
+    border-radius: 0 3px 3px 0;
+    background: #7ec8e3;
+}
+
+.app-container--spine .workspace-tab--util {
+    font-size: 8px;
+    opacity: 0.5;
+    width: 40px;
+    height: 40px;
+}
+
+.app-container--spine .workspace-tab--util.workspace-tab--active {
+    opacity: 1;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Hardware Pulse — Bolt Heartbeat
+   ═══════════════════════════════════════════════════════════════════ */
+
+.spine-hw-pulse {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 8px 0;
+    position: relative;
+    cursor: default;
+    z-index: 1;
+}
+
+.spine-hw-pulse__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    transition: background 1s ease, box-shadow 1s ease;
+}
+
+/* States */
+.spine-hw-pulse--flow .spine-hw-pulse__dot {
+    background: #7ec8e3;
+    box-shadow: 0 0 8px rgba(126, 200, 227, 0.4);
+    animation: spine-heartbeat 1.5s ease-in-out infinite;
+}
+
+.spine-hw-pulse--dream .spine-hw-pulse__dot {
+    background: #b8a9c9;
+    box-shadow: 0 0 8px rgba(184, 169, 201, 0.3);
+    animation: spine-heartbeat 3s ease-in-out infinite;
+}
+
+.spine-hw-pulse--idle .spine-hw-pulse__dot {
+    background: #8fbc8f;
+    box-shadow: 0 0 4px rgba(143, 188, 143, 0.2);
+}
+
+.spine-hw-pulse--disconnected .spine-hw-pulse__dot {
+    background: #d4a0a0;
+    box-shadow: none;
+    opacity: 0.5;
+}
+
+.spine-hw-pulse__tooltip {
+    display: none;
+    position: absolute;
+    left: 52px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 253, 250, 0.95);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 10px;
+    white-space: nowrap;
+    color: #3d3833;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    z-index: 1000;
+}
+
+.spine-hw-pulse:hover .spine-hw-pulse__tooltip {
+    display: block;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Self-Healing Status
+   ═══════════════════════════════════════════════════════════════════ */
+
+.spine-heal {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    transition: all 0.4s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.spine-heal--active {
+    background: rgba(143, 188, 143, 0.1);
+    animation: spine-heal-glow 2s ease-in-out infinite;
+}
+
+.spine-heal:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Lobe Monitor — Per-Group Status Indicators
+   ═══════════════════════════════════════════════════════════════════ */
+
+.spine-lobe-dot {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    z-index: 2;
+    transition: background 0.6s ease, box-shadow 0.6s ease;
+}
+
+.spine-lobe-dot--active {
+    background: #7ec8e3;
+    box-shadow: 0 0 4px rgba(126, 200, 227, 0.4);
+}
+
+.spine-lobe-dot--debating {
+    background: #d4a856;
+    box-shadow: 0 0 4px rgba(212, 168, 86, 0.3);
+    animation: spine-heartbeat 1.5s ease-in-out infinite;
+}
+
+.spine-lobe-dot--sleeping {
+    background: #b8a9c9;
+    box-shadow: 0 0 3px rgba(184, 169, 201, 0.2);
+}
+
+.spine-lobe-dot--idle {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Animations
+   ═══════════════════════════════════════════════════════════════════ */
+
+@keyframes spine-heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.15);
+        opacity: 0.7;
+    }
+}
+
+@keyframes spine-fiber-pulse {
+
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes spine-heal-glow {
+
+    0%,
+    100% {
+        background: rgba(143, 188, 143, 0.08);
+        box-shadow: none;
+    }
+
+    50% {
+        background: rgba(143, 188, 143, 0.15);
+        box-shadow: 0 0 12px rgba(143, 188, 143, 0.1);
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Responsive — collapse spine on narrow screens
+   ═══════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+    .app-container--spine .workspace-tabs {
+        width: 48px;
+    }
+
+    .app-container--spine .workspace-tab {
+        width: 38px;
+        height: 38px;
+    }
+
+    .app-container--spine .workspace-tab::before {
+        font-size: 14px;
+    }
+
+    .spine-hw-pulse,
+    .spine-heal {
+        width: 30px;
+        height: 30px;
+    }
+}
